@@ -10,12 +10,16 @@
    (e.g., "affects N devices / M vendors", "CVE-XXXX assigned").
 2. **Introduction** — motivation → limitation of prior work → insight →
    explicit contribution list (3–5 bullets, each falsifiable). End with an
-   artifact-availability sentence when open-sourcing.
+   artifact-availability sentence when open-sourcing. A teaser or overview
+   figure sits on page 1 or 2, so a reviewer grasps the setup before the
+   threat model.
 3. **Background** — only what a general security reviewer needs; assume no
    domain expertise in your specific CPS/IoT stack.
 4. **Threat Model** (own section, non-negotiable) — see below.
 5. **Design / Attack methodology** — system overview figure early; design
-   goals as named properties (G1, G2, ...).
+   goals as named properties (G1, G2, ...). Name the technical challenges
+   (C1, C2, ...) and the design element that answers each; a design that
+   reads as a straightforward pipeline is reviewed as incremental.
 6. **Implementation** — LoC, languages, hardware/testbed inventory; enough
    detail for artifact evaluation.
 7. **Evaluation** — research questions (RQ1..RQn) mapped to experiments.
@@ -125,6 +129,10 @@ table and figure to the layout — never a hardcoded `cm`/`pt` width:
 
 Rule of thumb: table/figure widths use only `\columnwidth` (single column) or
 `\textwidth` (`*` float, both columns) — no absolute `cm`/`pt`.
+
+**Skim test (before submission):** read only the abstract, figures, tables and
+captions. They must carry the whole argument: problem, insight, headline
+result. Each caption states the takeaway, not only what is plotted.
 
 ## Anonymization checklist (double-blind)
 
