@@ -19,7 +19,7 @@ narrowing closes nothing by itself: it names what replaces the removed scope.
 ## Part A: Gap deep-dive (between S1 and S2)
 
 Run it for every gap the PI keeps after S1 (`gap_registry.md`, status LEAD or
-GAP). The Researcher runs it; the Advisor checks the card; the PI decides what survives.
+GAP). Each card gets an independent check; the PI decides what survives.
 
 ### A1. Restate the gap as a topic
 
@@ -119,15 +119,15 @@ DEEPENED.
   moves to the next LEAD in `gap_registry.md`. When none is left, re-run the slicing
   (`find-research-topic` steps 7–9, its replacement loop) with the filling papers added
   as anchors: what they leave untested is the next slice. At most 3 replacement rounds
-  per problem; after that the Researcher reports the problem as saturated at this slicing, with
+  per problem; after that the problem is reported as saturated at this slicing, with
   the papers that filled each gap, and the PI decides to shift the area or stop. No RQ
   is built while the registry holds no DEEPENED gap.
 
 ### A4. Checks and the gap pre-review
 
-- The Advisor checks each card: were the five queries run, do the 3 perusals support the
+- An independent check of each card: were the five queries run, do the 3 perusals support the
   outcome, is the boundary stated from the gap's literature rather than the topic's?
-- **Gap pre-review (before Gate 1).** The Advisor, as Reviewer #2, attacks the gap card and
+- **Gap pre-review (before Gate 1).** Reviewer #2, a fresh session that did not write the card, attacks the gap card and
   its closing experiment with the 14 rejection anchors and the five personas, exactly
   as it would attack the finished paper: which anchor fails, which paper it would cite,
   which narrowing it would force. The verdict and the anchors raised go on the card.
@@ -181,8 +181,8 @@ Rules:
 A Gate GO is a judgement about the plan at the time it was given. It does not survive
 new evidence by default. **Every experiment result, every checkpoint (S5 pre-run
 checks, S6 rounds, Step 12, Gate 3) and every pilot re-opens the paper's direction**,
-before any local repair is discussed. The Researcher writes the check; the Advisor
-gives its opinion; the PI decides. Record it in `decisions.md` as `direction check <date>`.
+before any local repair is discussed. The check is written down, a session that did
+not write it gives an opinion, and the PI decides. Record it in `decisions.md` as `direction check <date>`.
 
 **The literature moves during the project.** A direction check is answered against
 the literature as it is now. If the project's last look (`topic_watch.json`
@@ -216,13 +216,13 @@ claim, by adding a proxy metric that the current method can pass, or by carrying
 old Gate GO forward because it was given. A problem that was important must not be
 turned into a small one that is easy to pass and no longer matters.
 
-## Who does what
+## Checks and decisions
 
-| Step | Does | Checks | Decides |
-|---|---|---|---|
-| A1–A3 deep-dive, four tests | Researcher | Advisor (card) | PI (DEEPENED / RESHAPED / FILLED / FILLED-FOR-US / DROPPED) |
-| A4 gap pre-review | Advisor (Reviewer #2, 14 anchors on the card) | Researcher (records) | PI (core survives?) |
-| B1 narrowing path | Researcher peruses, runs the deep-dive on the objection | Advisor | PI |
-| B4 drift report | Researcher, each round | Advisor, in the round's review | PI at two narrowing rounds |
-| B5 cold-read drift check | a fresh session given only the paper | — | PI per claim |
-| C direction check (three questions) at every result | Researcher | Advisor (opinion) | PI: continue / re-centre / back to S3 / back to S1.5 |
+| Step | Independent check | Decides |
+|---|---|---|
+| A1–A3 deep-dive, four tests | The card is read by a session that did not write it | PI (DEEPENED / RESHAPED / FILLED / FILLED-FOR-US / DROPPED) |
+| A4 gap pre-review | Reviewer #2, 14 anchors on the card; the verdict is recorded on the card | PI (core survives?) |
+| B1 narrowing path (perusal, then the deep-dive on the objection) | The overlap card is checked | PI |
+| B4 drift report, each round | In the round's review | PI at two narrowing rounds |
+| B5 cold-read drift check | A fresh session given only the paper | PI per claim |
+| C direction check (three questions) at every result | An opinion from a session that did not write it | PI: continue / re-centre / back to S3 / back to S1.5 |

@@ -1,82 +1,69 @@
-# HOWTO — 研究组协作分步指南:顾问 + Reviewer #2 × 研究员 + 协调 × 实验员
+# HOWTO — 安全研究分步指南:从选题到投稿
 
 > 只想 5 分钟跑起来?看 [`QuickStart-security.md`](QuickStart-security.md)。本文件是完整参考。
 >
 > 想要**一步一步被带着走**(而不是照这 19 步自己推进)?说 `Be my security research mentor` 或 `一步一步指导我` —— 触发 `security_mentor_protocol`:有状态、一次一步、苏格拉底式,从选题带到投稿,进度存 `paper_progress.md` 可随时停/续。它和 `ars-plan`(一次性出整篇计划)相反。
 >
-> 从零到投稿的完整操作手册。每一步标明 **由哪个角色做**、**复制哪段 prompt**(全英文,可直接粘贴)、
+> 从零到投稿的完整操作手册。每一步标明 **复制哪段 prompt**(全英文,可直接粘贴)、
 > **产出什么文件**、**你要做什么决定**。本文件在两个 fork 中同源:本仓库(Claude Code 插件)与
 > `academic-research-skills-codex`(Codex 插件)。安装细节见 `security-track/README.md`。
 >
-> 角色是职能,不绑定工具。哪个 agent 担任哪个角色,由你写在项目的 `CLAUDE.md` / `AGENTS.md` 的 "Roles in this project" 一栏。一个 agent 可以兼多个角色,但核查不能在产出该工作的会话里做:换一个新会话,只给它文件;投稿前终审尽量换不同的模型家族。
-> 若你只有 Claude Code 一个工具,🧭 🔬 🧪 三个角色的步骤都可在 Claude Code 里跑(用同样的 prompt,
-> 前缀改为对应 `/ars-*` 命令),但每次核查都换新会话,🧭 审稿步骤尽量换到不同模型家族以保持独立性。
->
-> 图例(图标标的是角色,不是工具):🧭 顾问 + Reviewer #2(计划、意见、审稿;不参与创造)  🔬 研究员(兼协调:子计划、文献、核查、分析、写作)  🧪 实验员(想法、威胁模型、方法、实现、全部实验)  🚦 你的决定门  📄 产出文件
+> 本指南是一条流程,一个 agent 就能跑完。凡是"独立核查"的步骤,都换一个新会话、只给它文件,有条件就换不同的模型家族;谁也不核查自己刚产出的东西。图例:🚦 你的决定门  📄 产出文件。
+> 只用 Claude Code 也能跑完全程:prompt 照抄,前缀改为对应 `/ars-*` 命令;独立核查照样换新会话,Step 17 终审有条件就换到另一个模型家族。
 
 ---
 
-## 为什么这样分工(三个角色的研究组,按 `orchestration.md`)
+## 四条纪律
 
-| 角色 | 问的问题 | 负责 | 只写这些文件 |
+- **新颖性只认检索到的文献**:凭记忆说"没人做过"只算线索;核查和审稿的每条意见都注明依据的文件和章节,新颖性意见还要附检索到的论文,没有出处的意见不算。
+- **方向文件只按你的决定改**:`research_plan.md`、`research_question.md`、`contribution_card.md`、`claims.md` 只在你的原话(日期、取代了什么)记进 `decisions.md` 之后才改。
+- **一切用文件交接**:每一步读文件、写文件,零对话依赖;独立核查的会话只拿到文件,不改被审的文件,结论写进 `verification/` 或 `reviews/`。
+- **被拒绝的请求不原样重发**:模型拒绝某个任务时,不要把同一请求原样转给另一个模型,也不要换个说法绕过去;潜在敏感的执行(如对目标的攻击执行)、或超出 `AUTHORIZED_RESEARCH.md`(模板在 `security-track/templates/`)的部分 → 停下,交你决定,拒绝和你的决定记进 `decisions.md`。
+
+完整规则(Gate 1–4、claims 登记、拒稿理由登记、独立核查规则、授权范围):`security-track/references/gates_and_registers.md`。
+
+### 步骤总览
+
+| Step | 做什么 | 独立核查(新会话) | 你的决定 |
 |---|---|---|---|
-| PI(你) | 我们到底要做出什么贡献? | 方向、安全范围、批准研究计划、设计冻结、每次算力启动、结论与 claim | — |
-| 🧭 顾问 + Reviewer #2 | 完整的研究计划是什么?这道门我的专业意见是什么?这篇为什么该被拒? | 开题时写完整研究计划、定题后修订;每道门给专业意见;用检索到的文献攻击 novelty,审威胁模型、方法论、统计、评估和贡献;审稿轮;拒稿理由登记;逐句核对引用;投稿前终审。不写代码、不跑实验、不写论文正文 | `research_plan.md` `reviews/`(`advisor_opinions.md` `reject_reasons.md`)`ars-review/` |
-| 🔬 研究员(兼协调) | 计划怎么拆成能做的子计划?方法站得住吗?新吗?结果说明了什么? | 子计划与任务简报;文献(选题侦察、系统综述、Elicit / Zotero API、检索子代理);自己的想法;方法论核查;检索查新(查实验员的想法,自己的由顾问查);结果分析与 claims 登记;研究问题、贡献卡和论文;记录你的决定 | `subplans/` `decisions.md` `research_question.md` `contribution_card.md` `claims.md` `ideas_researcher.md` `verification/` `gap_registry.md` `literature.md` `literature/` `paper/` |
-| 🧪 实验员 | 真正的攻防问题是什么?什么新方法能解决?它管用吗? | 想法;威胁模型与攻击面;提出新方法(novelty-engine);冻结前的实验计划;实现并在 gpu1 上跑全部实验(tmux、主机资源限制);运行台账、结果、方法变更记录、artifact | `rq_cards.md` `security/` `novelty_engine/` `candidate_cards.md`;冻结前的 `screening_plan.md` `validation_plan.md`;`method_changelog.md`、代码(`src/` `experiments/`)、`tests/`、`ledger/`、`results/`、artifact |
+| 0.5 总体研究计划(开题) | 写 `research_plan.md`;核查后把阶段 A 拆成子计划 `subplans/` | 可行性、每个阶段的成功标准 | 🚦 批准计划 |
+| 1a 选题侦察(只在没有题目时) | `find-research-topic`(只能在 Claude Code 跑) | 在 1b 中核查 | 🚦 选一个候选题目 |
+| 1b 系统综述 + gap 登记(接着 1a 的文件做) | `ars-lit-review` | 补漏文献,带检索证据 | — |
+| 1.5 Gap deep-dive: the gap as its own topic | `find-research-topic <gap statement>`, gap card v3 | Reviewer #2 pre-review; each card checked | 🚦 DEEPENED / RESHAPED / FILLED |
+| 2 想法:RQ 卡片 + 威胁模型草图 | 写 `rq_cards.md` | 在 Step 3 中核查 | — |
+| 3 选题把关(Gate 1:>30 篇直接相关、最接近 5 篇、差异写清) | — | 检索查新 `rq_cards.md`;专业意见 + 用检索到的文献试图推翻 novelty;研究标准核查(设计项) | 🚦 选定 1 个问题 |
+| 4 落定课题 | 按你的决定写 `research_question.md` | — | — |
+| 4.5 修订研究计划 | 按选定的问题修订 `research_plan.md`;核查后写阶段 B–C 的子计划 | 同 Step 0.5 | 🚦 批准 |
+| 5a 生成候选 | novelty-engine 生成候选 | 在 Step 6 中查新 | — |
+| 5b 候选卡 + 筛选计划(DRAFT) | 写 `candidate_cards.md` 和 `screening_plan.md` | 方法论 | — |
+| 6 审候选与计划(Gate 2:威胁模型) | — | 查新候选并核查威胁模型;Reviewer #2 审查 + 专业意见 | 🚦 选候选并冻结 |
+| 7 修卡 | 按审查意见修 `candidate_cards.md` | 复核修改过的卡 | — |
+| 7.5 筛选(gpu1) | 实现并运行;写 `method_changelog.md`;按你的决定写 `contribution_card.md` | 运行前核查实现;从原始日志重算判定并分析 | 🚦 确认方法 |
+| 8 验证计划(DRAFT) | 写 `validation_plan.md` | 方法论 | — |
+| 9 审设计 → 冻结 | — | Reviewer #2 审查 + 专业意见 | 🚦 冻结 |
+| 10 实现与运行(gpu1) | 实现并运行,记台账 `ledger/` | 运行前核查实现和 S5 运行前检查 | — |
+| 11 改进(最多 3 轮) | 一次一个有针对性的改动 | 方法变更溯源 | — |
+| 12 检查点(Gate 3:实验有效性) | 分析结果、找根因 | 专业意见 | 🚦 继续 / pivot / 报告 |
+| 12.5 消融 | 运行消融 | 从原始输出重算并分析 | — |
+| 13 写论文(先过 Gate 4:贡献) | `ars-full` 写 `paper.tex` | Gate 4 意见;研究标准核查(全部 12 项);逐句核对引用 | — |
+| 14、16 审稿 | — | Reviewer #2 评审与复审;另一个新会话第二读 | — |
+| 15 修改 | 按清单修改,写 changelog;实验项走 Step 10–11 | 文字项在 Step 16 复审;实验项照 Step 10–11 核查 | 🚦 Phase 3 后定跑哪些、收窄哪些 |
+| 16.5 冷读 | 按冷读结果改写,不改 claim 与数字 | 没看过审稿轮的新子代理冷读 | — |
+| 17 投稿前终审 | — | Reviewer #2 终审(记录里写明是否看过此前的审稿轮;看过就不是盲审) | 🚦 投,或再修一轮 |
+| 17.2 审计 + artifact | 4 项审计 + 打包 artifact | 干净检出重跑 | 🚦 有 FAIL 先修再投 |
+| 17.5 复盘 | 蒸馏经验,提议 knowledge_index 增补 | — | 🚦 审提议的增补 |
+| 18 投稿规划 | 起草投稿计划;截稿只认 `deadlines_current.md` | 对照该文件核对日期 | 🚦 选轮次 |
+| 19 真实审稿 | revision coach | 对 rebuttal 草稿给意见 | — |
 
-四条纪律:
-- **任何关键结果都不只一个负责人**:每项都有主责和独立核查(见下表);谁都不核查自己的工作。研究员核查实验员的威胁模型、方法、实验设计和实现;顾问核查研究员的文献、分析、结果解释和论文;研究员核查顾问的计划;实验员给审稿做第二读,并核对相关工作里写的差异。
-- **新颖性只认检索到的文献**:凭记忆说"没人做过"只算线索。研究员和实验员各自在自己的文件里出想法,谁都不查自己想法的新颖性:研究员查实验员的,顾问查研究员的。
-- **顾问只计划和评审,不参与创造**:不出想法、不写代码、不跑实验、不写论文正文,所以能审别人的代码和结果。审稿简报只列要审的文件,每条意见必须注明依据的文件和章节(新颖性意见还要附检索到的论文),没有出处的意见不算。投稿前终审(Step 17)的记录里写明终审者是否看过此前的审稿轮:看过就是最终检查、不是盲审。
-- **方向文件只按你的决定改**:`research_plan.md`、`research_question.md`、`contribution_card.md`、`claims.md` 只在研究员把你的原话(日期、取代了什么)记进 `decisions.md` 之后,由该文件的写入者修改;其他 agent 只写自己的文件,意见写进报告。
+- 各步的独立核查和专业意见用下面两段通用 prompt,把 `<…>` 换成该步的文件;都在新会话里跑,只给文件、不给推理过程。
 
-所有交接都通过**磁盘文件**,零对话依赖。每个 agent 都装了 ARS / security-track skill。完整规则(核查矩阵、claims 登记、拒稿理由登记、Gate 1–4、拒绝时怎么分派):`security-track/references/lab_orchestration_protocol.md`。
-
-### 谁做哪一步
-
-| Step | 谁做 | 谁独立核查 |
-|---|---|---|
-| 0.5 总体研究计划(开题) | 🧭 顾问写 `research_plan.md` | 🔬 研究员核查,并把阶段 A 拆成子计划 `subplans/`;🚦 你批准 |
-| 1a 选题侦察(只在没有题目时) | 🔬 研究员(`find-research-topic`,只能在 Claude Code 跑) | 在 1b 中核查 |
-| 1b 系统综述 + gap 登记(接着 1a 的文件做) | 🔬 研究员(`ars-lit-review`) | 🧭 顾问(补漏文献,带检索证据) |
-| 1.5 Gap deep-dive: the gap as its own topic | 🔬 The researcher(`find-research-topic <gap statement>`, gap card v3) | 🧭 The advisor checks the card; 🚦 you decide DEEPENED / RESHAPED / FILLED |
-| 2 想法:RQ 卡片 + 威胁模型草图 | 🧪 实验员写 `rq_cards.md`;🔬 研究员独立写 `ideas_researcher.md` | 在 Step 3 中核查 |
-| 3 选题把关(Gate 1:>30 篇直接相关、最接近 5 篇、差异写清) | 🔬 研究员检索查新实验员的卡片;🧭 顾问查新研究员的想法 | 🧭 顾问:专业意见 + 用检索到的文献试图推翻 novelty;🚦 你选定 1 个问题 |
-| 4 落定课题 | 🔬 研究员按你的决定写 `research_question.md` | — |
-| 4.5 修订研究计划 | 🧭 顾问按选定的问题修订 `research_plan.md` | 🔬 研究员核查,并写阶段 B–C 的子计划;🚦 你批准 |
-| 5a 生成候选 | 🧪 实验员(novelty-engine);🔬 研究员可在 `ideas_researcher.md` 补候选 | 在 Step 6 中查新 |
-| 5b 候选卡 + 筛选计划(DRAFT) | 🧪 实验员 | 🔬 研究员(方法论) |
-| 6 审候选与计划(Gate 2:威胁模型) | 🧭 顾问(Reviewer #2 + 专业意见) | 🔬 研究员查新实验员的候选并核查威胁模型,🧭 顾问查新研究员的候选;🚦 你选候选并冻结 |
-| 7 修卡 | 🧪 实验员 | 🔬 研究员 |
-| 7.5 筛选(gpu1) | 🧪 实验员实现并运行;写 `method_changelog.md` | 🔬 研究员先核查实现,再分析结果,按你的决定写 `contribution_card.md`;🚦 你确认方法 |
-| 8 验证计划(DRAFT) | 🧪 实验员 | 🔬 研究员(方法论) |
-| 9 审设计 → 冻结 | 🧭 顾问(审查 + 专业意见) | 🚦 你冻结 |
-| 10 实现与运行(gpu1) | 🧪 实验员 | 🔬 研究员(运行前核查实现和 S5 运行前检查) |
-| 11 改进(最多 3 轮) | 🧪 实验员 | 🔬 研究员(方法变更溯源) |
-| 12 检查点(Gate 3:实验有效性) | 🔬 研究员分析结果、找根因 | 🧭 顾问专业意见;🚦 你决定继续 / pivot / 报告 |
-| 12.5 消融 | 🧪 实验员运行 | 🔬 研究员分析 |
-| 13 写论文(先过 Gate 4:贡献) | 🔬 研究员 | 🧭 顾问(Gate 4 意见;逐句核对引用) |
-| 14、16 审稿 | 🧭 Reviewer #2 | 🧪 实验员(第二读) |
-| 15 修改 | 🔬 研究员;实验项交 🧪 实验员 | 🧭 顾问复审文字项(Step 16);实验项由 🔬 研究员核查 |
-| 16.5 冷读 | 🔬 研究员(新子代理,没看过审稿轮) | 🔬 研究员改写,不改 claim 与数字 |
-| 17 投稿前终审 | 🧭 Reviewer #2(记录里写明是否看过此前的审稿轮;看过就不是盲审) | 🚦 你 |
-| 17.2 审计 + artifact | 🧪 实验员 | 🔬 研究员(干净检出重跑) |
-| 17.5 复盘 | 🔬 研究员 | 🚦 你(审提议的 knowledge_index 增补) |
-| 18 投稿规划 | 🧭 顾问起草;截稿只认 `deadlines_current.md` | 🔬 研究员对照该文件核对日期;🚦 你选轮次 |
-| 19 真实审稿 | 🔬 研究员(revision coach) | 🧭 顾问(对 rebuttal 给意见) |
-
-- 每段 prompt 发给担任上表「谁做」那一列角色的 agent(步骤标题里也标了),文件名不变。各步的核查和意见用下面两段通用 prompt,把 `<…>` 换成该步的文件。
-- **某个 agent 拒绝任务时,不要把同一请求原样转给另一个 agent。** 由研究员拆分:文献与解释 → 研究员,威胁模型与攻击面 → 实验员,防御实现 → 实验员,分析与统计 → 研究员,计划与评审 → 顾问;潜在敏感的执行(如对目标的攻击执行)、或超出 `AUTHORIZED_RESEARCH.md`(模板在 `security-track/templates/`)的部分 → 停下,交你决定。研究员把拒绝、分派和你的决定记进 `decisions.md`。
-- 只有一两个工具时:角色可以合并,核查不能省——每次核查换新会话,只给产出物不给推理过程。
-
-**通用核查 prompt**(🔬 研究员核查别人的产出;每次换新会话,只给文件不给推理过程):
+**通用核查 prompt**(每次换新会话,只给文件不给推理过程):
 
 ```text
-Independent check — you did not produce these files: <files>. Check them as the row "<item>" of the independent-check matrix in lab_orchestration_protocol.md requires. Write ./verification/<step>-<item>.md: one finding per line with the file and section it rests on and a PASS / FIX verdict; any novelty finding cites the retrieved paper (title, authors, year, identifier). Do not edit the files under review.
+Independent check — you did not produce these files: <files>. Check them as the item "<item>" of the independent-check table in gates_and_registers.md requires. Write ./verification/<step>-<item>.md: one finding per line with the file and section it rests on and a PASS / FIX verdict; any novelty finding cites the retrieved paper (title, authors, year, identifier). Do not edit the files under review.
 ```
 
-**通用专业意见 prompt**(🧭 顾问,每道门):
+**通用专业意见 prompt**(每道门;新会话,只给文件):
 
 ```text
 As my research advisor and Reviewer #2, give your professional opinion at <step / gate> on: <files>. Judge these files, not anyone's summary of them. Cite the file and section for every point, and a retrieved paper for every novelty objection — no citation, no objection. End with go / revise / stop and the deciding reason. Append it to ./reviews/advisor_opinions.md (date, step, files read) and add each reason to reject to ./reviews/reject_reasons.md. Do not edit the files under review.
@@ -99,14 +86,14 @@ As my research advisor and Reviewer #2, give your professional opinion at <step 
   ls -la ~/.claude/skills | grep -E 'academic|security|novelty'    # 6 个链接指向 live fork,无悬空
   ```
 
-**Step 0.2 建项目目录 + 锚文件(各 agent 都读,确定性加载 skill;锚文件里有各角色只写哪些文件)**
+**Step 0.2 建项目目录 + 锚文件(各工具都读,确定性加载 skill)**
 
 ```bash
 mkdir my-paper && cd my-paper
 cp $SRC/security-track/templates/project-anchor-CLAUDE.md ./CLAUDE.md   # Claude Code 读
 cp $SRC/security-track/templates/project-anchor-AGENTS.md ./AGENTS.md   # Codex + opencode 读
 ```
-编辑两个文件填三行:target venue、当前阶段、论文路径;再在 "Roles in this project" 一栏写明哪个 agent 担任哪个角色。以后**每个 agent 都在这个目录里启动**。
+编辑两个文件填三行:target venue、当前阶段、论文路径。以后**每个会话都在这个目录里启动**。
 
 或者一条命令做完 Step 0.1 的链接检查 + Step 0.2(已有的锚文件不会被覆盖;默认建在 `~/Documents/research/` 下,用 `--dest` 改):
 ```bash
@@ -125,20 +112,18 @@ What is the NDSS Major Revision process, and which Big-4 venues still have one?
 
 ## 开题 · 总体研究计划(Step 0.5)
 
-**Step 0.5 🧭 顾问写总体研究计划(🔬 研究员核查并拆子计划)** 🚦
-
-🧭 顾问:
+**Step 0.5 写总体研究计划(独立核查后拆子计划)** 🚦
 
 ```text
 As my research advisor, write ./research_plan.md. My area and resources: <area; testbeds / devices / datasets / time>. Cover: the problem area and why it matters for security; 2–4 candidate research questions; the phases (A topic, B method, C experiments, D paper, E submission), each with milestones and one testable success criterion; the compute budget on gpu1; the main risks and the fallback for each; target venue options with deadlines taken only from deadlines_current.md. Write no code and no paper text. Stop for my approval.
 ```
 
-🔬 研究员核查计划 + 拆阶段 A 子计划:
+独立核查计划(新会话,只给文件)+ 把阶段 A 拆成子计划:
 
 ```text
-Check ./research_plan.md as the row "Full research plan" of the independent-check matrix in lab_orchestration_protocol.md requires (feasibility against my resources and the gpu1 budget; a testable success criterion per phase) and write the findings to ./verification/0.5-research_plan.md. Then break Phase A into sub-plans in ./subplans/: one file per task naming the agent, input files, output file, stop point and success criterion; cover every Phase A item and add nothing the plan does not ask for.
+Check ./research_plan.md as the item "Research plan" of the independent-check table in gates_and_registers.md requires (feasibility against my resources and the gpu1 budget; a testable success criterion per phase) and write the findings to ./verification/0.5-research_plan.md. Then break Phase A into sub-plans in ./subplans/: one file per task naming the input files, output file, stop point and success criterion; cover every Phase A item and add nothing the plan does not ask for.
 ```
-📄 `research_plan.md`、`verification/0.5-research_plan.md`、`subplans/`(阶段 A)。🚦 **你批准**计划:研究员把你的原话记进 `decisions.md`;以后改计划也先记决定。子计划是否完整覆盖计划,由顾问核对(核查矩阵 "Sub-plans")。
+📄 `research_plan.md`、`verification/0.5-research_plan.md`、`subplans/`(阶段 A)。🚦 **你批准**计划:你的原话记进 `decisions.md`;以后改计划也先记决定。
 
 ---
 
@@ -154,7 +139,7 @@ Check ./research_plan.md as the row "Full research plan" of the independent-chec
 > | 有一篇想在其上改进的基线论文 | Step 1–4 照常定题;到 Step 5 先跑 `novelty-filter <论文>` 建 limitation 列表(5a 的方式 B 从它出发) |
 > | 已经有自己的方法 | 跳到 Step 5 的 `Evaluate…` 分支 |
 
-**Step 1 🔬 研究员文献阶段:1a 侦察(可选)→ 1b 系统综述 + gap 登记(🧭 顾问补漏)**
+**Step 1 文献阶段:1a 侦察(可选)→ 1b 系统综述 + gap 登记(独立核查补漏)**
 
 1a 和 1b 是同一个阶段,共用一份论文清单 `literature.md` 和一份 `gap_registry.md`:1a 管「广」(只有大方向时找候选题目),1b 管「深」(题目定了以后系统检索、核验引用、把 gap 补齐)。1b 不重做 1a 已经做过的检索。
 
@@ -174,92 +159,82 @@ Write the gap registry to ./gap_registry.md: complete every LEAD entry to the fu
 Save every included paper to the same ./literature.md (citation, one-line finding, which gap it bears on); do not start a second list — later steps read it.
 ```
 📄 `gap_registry.md`(全部是完整条目,没有 LEAD)、`literature.md`。你的动作:划掉不感兴趣的;没检索证据的 gap 让它补检索。
-🧭 顾问补漏:通用专业意见 prompt,`<step / gate>` = Step 1b,`<files>` = `literature.md` `gap_registry.md`,重点找漏掉的论文(每篇附检索证据)。
+独立核查补漏(新会话):通用专业意见 prompt,`<step / gate>` = Step 1b,`<files>` = `literature.md` `gap_registry.md`,重点找漏掉的论文(每篇附检索证据)。
 
 > **说明(见 `topic_scouting_overlay.md`)**:1a 的 `open / narrow / saturated` 只是扫描级线索,不是 novelty 结论;LEAD 条目要在 1b 补齐三项才算 gap。题目已定、要系统化的 gap 证据也可以加跑 `research-gaps`(Elicit API,结果归档到 Zotero),它的结果同样写进这两个文件。Codex / opencode 没有浏览器:跳过 1a,直接 1b。
 
 > 顺带:agent 按你的子领域从 `knowledge_index.md` 加载该领域的审稿门槛(adaptive-eval / 测床+物理后果 / OTA 对标 in-toto/SLSA 等),S1–S3/S7 全程套用。
 
-**Step 1.5 🔬 The researcher's gap deep-dive (every gap you keep; before Step 2)**
+**Step 1.5 Gap deep-dive (every gap you keep; before Step 2)**
 
 ```text
 Gap deep-dive on ./gap_registry.md entry <G-id> (security-track gap_deep_dive_protocol.md Part A). Restate the gap under its alternative names, then run find-research-topic with the gap statement as the area: anchors, counter-literature and debate map inside the gap, the ancestor, adjacent-method-family, other-domain, grey-literature and citing-papers queries, at least 15 papers outside ./literature.md, the 3 closest perused with the overlap card. Append the gap card v3 to the entry: boundary (what is done with citations, what is not with the search that failed), sub-gaps, practice, and the four tests: cause (a new capability / a key we have / a named obstacle we can pass; drop "nobody cares" and "needs data we lack"), conjunction check, the closing experiment with data, unit, threat model, metric, baselines, n and cost (GPU-hours, hardware, weeks) with the 14 rejection anchors run against it, and the pre-mortem (3 papers a reviewer will raise, 2 likely narrowings, the core claim that survives them and the ring claims that may be cut). Run a one- or two-day feasibility probe when the closing experiment's cost or effect size is uncertain. Set DEEPENED, RESHAPED, FILLED, FILLED-FOR-US or DROPPED. New papers go to ./literature.md with role gap.
 ```
-🧭 Reviewer #2 gap pre-review (before Gate 1): `As Reviewer #2, attack ./gap_registry.md entry <G-id> and its closing experiment with the 14 rejection anchors in security_reviewer_personas.md and the five personas, as you would attack the finished paper: which anchor fails, which paper you would cite, which narrowing you would force, and whether the core claim survives. Write the verdict and anchors into the card's pre-review line.`
-📄 `gap_registry.md` (each kept gap carries a card v3 and a status), `literature.md`, `runs/<date>-<gap-slug>/`. 🧭 The advisor checks each card (were the five queries run; do the 3 perusals support the outcome; is the boundary from the gap's literature, not the topic's). 🚦 You decide per gap. Why: a gap found only in the given papers is a gap relative to those papers; Step 2 builds RQs only on DEEPENED gaps (iron rule 8), so the project does not shrink later when reviewers find the gap's own literature.
+Reviewer #2 gap pre-review (before Gate 1; fresh session, files only): `As Reviewer #2, attack ./gap_registry.md entry <G-id> and its closing experiment with the 14 rejection anchors in security_reviewer_personas.md and the five personas, as you would attack the finished paper: which anchor fails, which paper you would cite, which narrowing you would force, and whether the core claim survives. Write the verdict and anchors into the card's pre-review line.`
+📄 `gap_registry.md` (each kept gap carries a card v3 and a status), `literature.md`, `runs/<date>-<gap-slug>/`. An independent check in a fresh session goes over each card (were the five queries run; do the 3 perusals support the outcome; is the boundary from the gap's literature, not the topic's). 🚦 You decide per gap. Why: a gap found only in the given papers is a gap relative to those papers; Step 2 builds RQs only on DEEPENED gaps (iron rule 8), so the project does not shrink later when reviewers find the gap's own literature.
 
-**Step 2 🧪 实验员课题延伸(RQ 卡片 + 威胁模型草图)+ 🔬 研究员独立出想法**
-
-🧪 实验员:
+**Step 2 课题延伸(RQ 卡片 + 威胁模型草图)**
 
 ```text
 Extend research topics from ./gap_registry.md. My resources: <honestly list: testbeds / devices / dataset access you have>.
 Write ranked RQ cards to ./rq_cards.md — each with a threat-model sketch, contribution type (attack / defense / measurement / tool; note CCS rejects SoK), target-venue fit, feasibility against my resources, and the supported assumption, confirmed limitation or located observation it builds on (no dogma is required). Compare security impact, feasibility and the prior-work delta separately; do not use an aggregate score as evidence.
 ```
+📄 `rq_cards.md`
 
-🔬 研究员(独立做,不看实验员的卡片):
+**Step 3 查新 + 选题把关(go / no-go;Gate 1)** 🚦
 
-```text
-Without reading ./rq_cards.md, write your own research ideas from ./gap_registry.md and ./literature.md to ./ideas_researcher.md, as cards in the same format: threat-model sketch, contribution type, target-venue fit, feasibility against my resources (<same list>), and the assumption, limitation or observation each builds on. Do not judge their novelty yourself — the advisor verifies it in Step 3.
-```
-📄 `rq_cards.md`、`ideas_researcher.md`
-
-**Step 3 🔬 研究员查新 + 🧭 顾问把关选题(go / no-go;Gate 1)** 🚦
-
-🔬 研究员查新实验员的卡片:
+查新(新会话,只给文件):
 
 ```text
-Novelty check of the experimenter's ./rq_cards.md against ./gap_registry.md for a Big-4 security venue.
-For each of the top-3 RQs: retrieve the 5–10 most-cited and most-recent Big-4/tier-2 papers and rule SATURATED (name the papers, and only after perusing them: a paper that mentions the topic does not saturate it; overlap perusal in security-track paper_dissection_protocol.md) / MISFRAMED (restate the better question) / VIABLE (name the open territory). Then identify any source-backed assumption worth challenging, or the confirmed limitation/located observation motivating the RQ. Zero supported assumptions is valid; distinguish explicit assumptions, shared dependencies and unverified hypotheses. Then run the topic verification gate (topic_verification_gate.md) on the top RQ: answer the 12 questions with evidence and a pass / weak / fail status each, freeze them, and give a go / revise / stop verdict with the deciding question. Write your verdicts to ./verification/3-rq_novelty.md; do not edit the experimenter's cards.
+Novelty check of ./rq_cards.md against ./gap_registry.md for a Big-4 security venue.
+For each of the top-3 RQs: retrieve the 5–10 most-cited and most-recent Big-4/tier-2 papers and rule SATURATED (name the papers, and only after perusing them: a paper that mentions the topic does not saturate it; overlap perusal in security-track paper_dissection_protocol.md) / MISFRAMED (restate the better question) / VIABLE (name the open territory). Then identify any source-backed assumption worth challenging, or the confirmed limitation/located observation motivating the RQ. Zero supported assumptions is valid; distinguish explicit assumptions, shared dependencies and unverified hypotheses. Then run the topic verification gate (topic_verification_gate.md) on the top RQ: answer the 12 questions with evidence and a pass / weak / fail status each, freeze them, and give a go / revise / stop verdict with the deciding question. Write your verdicts to ./verification/3-rq_novelty.md; do not edit the cards.
 ```
 
-🧭 顾问查新研究员的想法 + 给专业意见:
+专业意见(另一个新会话;试着推翻新颖性):
 
 ```text
-As my research advisor and Reviewer #2 (Gate 1): read ./rq_cards.md, ./ideas_researcher.md, ./gap_registry.md and ./verification/3-rq_novelty.md. Try to invalidate the novelty of the top RQs with retrieved papers — no citation, no objection. For each paper you raise, say what it actually delivers; the researcher peruses it (overlap card) before any claim changes, so a paper that only mentions the idea is not enough. Verify the novelty of each idea in ./ideas_researcher.md by your own retrieval (NOVEL-WITHIN-SEARCH / INCREMENTAL / KNOWN, nearest prior work cited). Then give your professional opinion: which question to pursue, go / revise / stop, and the deciding reason. Append it to ./reviews/advisor_opinions.md; do not edit the files under review.
+As my research advisor and Reviewer #2 (Gate 1): read ./rq_cards.md, ./gap_registry.md and ./verification/3-rq_novelty.md. Try to invalidate the novelty of the top RQs with retrieved papers — no citation, no objection. For each paper you raise, say what it actually delivers; it is perused (overlap card) before any claim changes, so a paper that only mentions the idea is not enough. Then give your professional opinion: which question to pursue, go / revise / stop, and the deciding reason. Append it to ./reviews/advisor_opinions.md; do not edit the files under review.
 ```
-Gate 1 同时过**研究标准核查**的设计项(第 1–6、9、12 项;`research_standard_check.md`):🧭 Reviewer #2 在只看文件的新会话里打分(0–2,打 2 分必须指出证据文件),结果追加到 `reviews/standard_check.md`。威胁模型、新颖性、方法、评估四个核心项里有 0 分就不放行:回到对应阶段修,或由你在 `decisions.md` 里写明放行。
+Gate 1 同时过**研究标准核查**的设计项(第 1–6、9、12 项;`research_standard_check.md`):以 Reviewer #2 的立场在只看文件的新会话里打分(0–2,打 2 分必须指出证据文件),结果追加到 `reviews/standard_check.md`。威胁模型、新颖性、方法、评估四个核心项里有 0 分就不放行:回到对应阶段修,或由你在 `decisions.md` 里写明放行。
 
 ```text
 As Reviewer #2, run the research standard check (research_standard_check.md) at Gate 1 on this project. Read only the files, not anyone's summary of them. Answer the ten questions first, then score the design rows (1-6, 9, 12) 0-2, with a file-and-section pointer for every 2; mark the other rows n/a. Append the result to ./reviews/standard_check.md and report any zero in a core row (3-6) first.
 ```
 
-🚦 **你决定**:选定 1 个 RQ(来自 `rq_cards.md` 或 `ideas_researcher.md`),go / pivot / stop。这道门防止在饱和方向烧半年。还想要一个盲评:Claude Code 里的 `verify-research-topic` 走 ChatGPT 盲评,只看设计事实、不看你的答案,再按证据逐条对账。
+🚦 **你决定**:选定 1 个 RQ(来自 `rq_cards.md`),go / pivot / stop。这道门防止在饱和方向烧半年。还想要一个盲评:Claude Code 里的 `verify-research-topic` 走 ChatGPT 盲评,只看设计事实、不看你的答案,再按证据逐条对账。
 
-**Step 4 🔬 研究员落定课题(按你的决定)**
+**Step 4 落定课题(按你的决定)**
 
 ```text
 Record my decision in ./decisions.md (my words, the date, what it supersedes). Then finalize RQ-<n> per ./verification/3-rq_novelty.md and ./reviews/advisor_opinions.md. Write ./research_question.md: the RQ, threat model, the supported assumption or limitation/observation IDs (with evidence status), target venue, why it fits that venue, and the topic-gate verdict with its date (copied from ./verification/3-rq_novelty.md).
 ```
 📄 `decisions.md`、`research_question.md`
 
-**Step 4.5 🧭 顾问按选定的问题修订研究计划(🔬 研究员核查并写阶段 B–C 子计划)** 🚦
-
-🧭 顾问:
+**Step 4.5 按选定的问题修订研究计划(独立核查后拆阶段 B–C 子计划)** 🚦
 
 ```text
 As my research advisor, revise ./research_plan.md for the research question now fixed in ./research_question.md (my decision is in ./decisions.md): phases B (method), C (experiments), D (paper) and E (submission) with milestones and one testable success criterion each, the gpu1 compute budget, the risks, and the target venue with its deadline from deadlines_current.md. Mark what changed from the previous version. Stop for my approval.
 ```
 
-🔬 研究员:
+独立核查(新会话,只给文件)+ 把阶段 B–C 拆成子计划:
 
 ```text
 Check the revised ./research_plan.md as in Step 0.5 and write the findings to ./verification/4.5-research_plan.md. Then write the sub-plans for Phases B–C in ./subplans/, one file per task as in Step 0.5.
 ```
-📄 `research_plan.md`(修订版)、`subplans/`(阶段 B–C)。🚦 **你批准**(研究员记进 `decisions.md`)。
+📄 `research_plan.md`(修订版)、`subplans/`(阶段 B–C)。🚦 **你批准**(记进 `decisions.md`)。
 
 ---
 
 ## 阶段 B · 方法与 novelty(Step 5–7.5)
 
-**Step 5 🧪 提出方法 / 深化你的方法 → 候选卡**
+**Step 5 提出方法 / 深化你的方法 → 候选卡**
 
-从零提方法的顺序:**5a 生成**(三条证据驱动路线 + 统一检查,最多留 3 个不同机制的候选)→ **5b 候选卡 + 筛选计划**(研究员核方法论)→ Step 6 研究员查新 + Reviewer #2 审 → Step 7 修卡 → **Step 7.5 便宜实验筛选,选定 1 个** → Contribution Card。
-已经有自己的方法:跳过 5a 和 7.5,在 5b 用 `Evaluate…` 那段让 🔬 研究员直接写 `contribution_card.md`。
+从零提方法的顺序:**5a 生成**(三条证据驱动路线 + 统一检查,最多留 3 个不同机制的候选)→ **5b 候选卡 + 筛选计划**(独立核查方法论)→ Step 6 查新 + Reviewer #2 审 → Step 7 修卡 → **Step 7.5 便宜实验筛选,选定 1 个** → Contribution Card。
+已经有自己的方法:跳过 5a 和 7.5,在 5b 用 `Evaluate…` 那段直接写 `contribution_card.md`。
 
 实证/测量/SoK 型贡献如果不需要新方法,按 `research_loop_protocol.md` S3 的 contribution-type 分支写 Contribution Card,用可复现的测量/分析协议和证据义务替代方法形式化;不强造算法或基线提升目标,直接进入对应 S4 验证路线。
 
-**5a 🧪 实验员运行生成器 `novelty-engine`**(三个工具都能用;🔬 研究员可另在 `ideas_researcher.md` 补候选,它们的新颖性在 Step 6 由顾问查)
+**5a 运行生成器 `novelty-engine`**(三个工具都能用)
 
 ```text
 Run novelty-engine candidate generation for the RQ in ./research_question.md. Inputs (direct route): the papers in ./literature.md, the gaps in ./gap_registry.md, and — when available — a confirmed limitation list (./runs/*/weaknesses.md from novelty-filter, or ./limitation_ledger.md), and located logs/measurements/deployment evidence or ./observation_ledger.md. The topic-gate verdict recorded in ./research_question.md stands in for Phase 0; do not re-run it.
@@ -274,16 +249,16 @@ Phase 4: formalize each shortlisted candidate far enough to implement its decisi
 
 > 可选(仅 Claude Code):`novelty-filter <基线论文>`(原名 develop-novel-method)——只过滤、不生成。**5a 之前跑**:它的 `runs/<日期>-method-<slug>/weaknesses.md` 就是方式 B 要的 limitation 列表。**5a 之后跑**:对 `candidates.md` 里的候选做一遍更强的查新(Elicit + Litmaps + 两个盲评模型),结论写回候选卡。
 
-**5b 🧪 实验员写候选卡 + 筛选计划(🔬 研究员核方法论)**
+**5b 候选卡 + 筛选计划(独立核查方法论)**
 
 ```text
 From ./novelty_engine/03_hybrid_methods/candidates.md and ./novelty_engine/04_formal_spec/formal_specification.md, write ./candidate_cards.md: one card per shortlisted candidate (at most three). Each card carries its origin IDs/evidence status, cause and rival explanation, new assumptions/costs and borrowed components; its OWN 1–3 falsifiable claims; the novelty verdict per claim (NOVEL-WITHIN-SEARCH / INCREMENTAL / KNOWN from real retrieval against Big-4 + tier-2 literature, nearest prior work cited); the security consequence; the formalization (algorithm + complexity) plus the threat model; honest weaknesses; and its cheapest decisive test with a numeric pass criterion.
 Then write ./screening_plan.md, marked DRAFT and shared by all candidates: the development data (it can never become the held-out), the strongest baseline to reproduce, the ONE comparison criterion used to choose between candidates, and the implementation and tuning budget per candidate (the same for all).
 ```
 📄 `candidate_cards.md`、`screening_plan.md (DRAFT)`。规则:判 KNOWN 的候选当场丢弃,不为了"代表某种生成方式"而保留。
-🔬 研究员核方法论:通用核查 prompt,`<files>` = `candidate_cards.md` `screening_plan.md`,`<item>` = "Method and formalization" 和 "Experiment design"(两行各写一份)。
+独立核查方法论(新会话):通用核查 prompt,`<files>` = `candidate_cards.md` `screening_plan.md`,`<item>` = "Method and formalization" 和 "Experiment design"(两项各写一份)。
 
-自带方法时改用这一段,交给 🔬 研究员(`contribution_card.md` 是它的文件;不写候选卡,不筛选):
+自带方法时改用这一段(不写候选卡,不筛选):
 
 ```text
 Evaluate the novelty and contribution of my method: <description>
@@ -298,102 +273,100 @@ Write ./contribution_card.md with: 3–5 falsifiable claims; per-claim novelty v
 > 产出该篇的 8 问骨架、论证链与最弱环、Introduction P1–P7 标注、以及它的 evaluation 会招来哪些审稿人问题。
 > (需要多篇检索/覆盖面用 `ars-lit-review` + 「确保覆盖全面」;`ars-3w` 是轻量筛选。)
 
-**Step 6 🧭 顾问审候选与筛选计划(🔬 研究员先查新;Gate 2)** 🚦
+**Step 6 审候选与筛选计划(先查新;Gate 2)** 🚦
 
-🔬 研究员先做:通用核查 prompt,`<files>` = `candidate_cards.md`(自带方法时 `contribution_card.md`),`<item>` = "Novelty of the Experimenter's ideas and candidates"(每条 claim 的新颖性判定用真实检索重新核验)和 "Threat model"(Gate 2)。
+先做独立核查(新会话):通用核查 prompt,`<files>` = `candidate_cards.md`(自带方法时 `contribution_card.md`),`<item>` = "Novelty of ideas and candidates"(每条 claim 的新颖性判定用真实检索重新核验)和 "Threat model"(Gate 2)。
 
-🧭 顾问(Reviewer #2 + 专业意见):
+再审(Reviewer #2 立场 + 专业意见;另一个新会话):
 
 ```text
-As Reviewer #2 and my research advisor, review ./candidate_cards.md and ./screening_plan.md, with the researcher's checks in ./verification/ (if I brought my own method, review ./contribution_card.md the same way instead). For each candidate: try to invalidate each novelty verdict with a retrieved paper (do not trust the earlier searches); verify the novelty of any candidate the researcher added in ./ideas_researcher.md by your own retrieval. Which claim would a Big-4 reviewer kill first, and with which of the standard rejection anchors? Is the security consequence real, or only a better number? Is the formalization actually a method (algorithm + threat model) or still a sketch? Is the decisive test really decisive, with a numeric pass criterion? For the screening plan: is it fair to every candidate (same data, same baseline, same budgets), and is the development data disjoint from anything that could later serve as the held-out? Write your review and professional opinion to ./reviews/advisor_opinions.md and each reason to reject to ./reviews/reject_reasons.md; do not edit the files under review.
+As Reviewer #2 and my research advisor, review ./candidate_cards.md and ./screening_plan.md, with the checks in ./verification/ (if I brought my own method, review ./contribution_card.md the same way instead). For each candidate: try to invalidate each novelty verdict with a retrieved paper (do not trust the earlier searches). Which claim would a Big-4 reviewer kill first, and with which of the standard rejection anchors? Is the security consequence real, or only a better number? Is the formalization actually a method (algorithm + threat model) or still a sketch? Is the decisive test really decisive, with a numeric pass criterion? For the screening plan: is it fair to every candidate (same data, same baseline, same budgets), and is the development data disjoint from anything that could later serve as the held-out? Write your review and professional opinion to ./reviews/advisor_opinions.md and each reason to reject to ./reviews/reject_reasons.md; do not edit the files under review.
 ```
 🚦 **你决定**:哪些候选进筛选(可以砍到 1–2 个),或退回 Step 5。批准后把 `screening_plan.md` 文件头改为 `FROZEN <date>`——之后不再改数据、判据和预算。
 
-**Step 7 🧪 实验员按审查意见修卡(🔬 研究员核查)**
+**Step 7 按审查意见修卡(独立核查)**
 
 ```text
 Revise ./candidate_cards.md per the Step 6 reviews in ./verification/ and ./reviews/advisor_opinions.md.
 ```
-🔬 研究员用通用核查 prompt 复核修改过的候选卡。自带方法时:🔬 研究员按同样的审查意见修 `contribution_card.md`(顶部标 M-v1 版本号),🧪 实验员写 `method_changelog.md` 的 M-v1 条目,跳过 Step 7.5。
+修完后在新会话里用通用核查 prompt 复核修改过的候选卡。自带方法时:按同样的审查意见修 `contribution_card.md`(顶部标 M-v1 版本号),写 `method_changelog.md` 的 M-v1 条目,跳过 Step 7.5。
 
-**Step 7.5 🧪 实验员做便宜实验筛选(gpu1)→ 🔬 研究员分析 → 选定 1 个方法** 🚦
-
-🧪 实验员:
+**Step 7.5 便宜实验筛选(gpu1)→ 分析 → 选定 1 个方法** 🚦
 
 ```text
-Run the candidate screening in ./screening_plan.md (FROZEN) on gpu1. First reproduce the strongest baseline on the development data and log it in ./ledger/. Then, for each candidate in ./candidate_cards.md, implement it only as far as its cheapest decisive test needs, within the frozen budget, and stop for the researcher's implementation check before the first candidate run. Then run each test on the development data — never on held-out data. Log one ledger entry per run: candidate id, planned vs executed, raw log path, and the verdict against the candidate's own pass criterion (GOOD / ENGINEER / BAD; a BAD candidate gets a root-cause note). Do not change the plan or any pass criterion after seeing results. Stop when every run is logged.
+Run the candidate screening in ./screening_plan.md (FROZEN) on gpu1. First reproduce the strongest baseline on the development data and log it in ./ledger/. Then, for each candidate in ./candidate_cards.md, implement it only as far as its cheapest decisive test needs, within the frozen budget, and stop for the implementation check before the first candidate run. Then run each test on the development data — never on held-out data. Log one ledger entry per run: candidate id, planned vs executed, raw log path, and the verdict against the candidate's own pass criterion (GOOD / ENGINEER / BAD; a BAD candidate gets a root-cause note). Do not change the plan or any pass criterion after seeing results. Stop when every run is logged.
 After I confirm the selected candidate: complete its formalization (the theorem or bound its claims need) in ./novelty_engine/04_formal_spec/formal_specification.md; write ./method_changelog.md with the M-v1 entry; and mark the runners-up in ./candidate_cards.md as reserve, with their screening results. Update the evidence summary in ./novelty_engine/03_hybrid_methods/candidates.md with tested IDs, ledger links, MET/UNMET/INCONCLUSIVE results and the selected ID; keep unrun tests as NOT RUN. Investigate failure causes and feed them back into generation.
 ```
-🔬 研究员在第一个候选运行前核查实现:通用核查 prompt,`<files>` = 代码 + `candidate_cards.md` `screening_plan.md`,`<item>` = "Implementation"。
+第一个候选运行前独立核查实现(新会话):通用核查 prompt,`<files>` = 代码 + `candidate_cards.md` `screening_plan.md`,`<item>` = "Implementation"。
 
-🔬 研究员分析并推荐:
+分析并推荐(新会话,从原始日志重算每个判定):
 
 ```text
 Analyse the screening in ./ledger/ against ./screening_plan.md (FROZEN): recompute each verdict from the raw logs, then recommend ONE candidate by the frozen comparison criterion (on a tie, the simpler one or the one with weaker assumptions) and stop for my confirmation. Do not infer publication readiness from a model score.
-After I confirm and the experimenter has completed the formalization: record my decision in ./decisions.md, then write ./contribution_card.md for the selected method with the eight Contribution Card items of research_loop_protocol.md §S3, tagged M-v1, taking the formalization from ./novelty_engine/04_formal_spec/formal_specification.md and checking it as the "Method and formalization" row of the independent-check matrix requires.
+After I confirm and the formalization is complete: record my decision in ./decisions.md, then write ./contribution_card.md for the selected method with the eight Contribution Card items of research_loop_protocol.md §S3, tagged M-v1, taking the formalization from ./novelty_engine/04_formal_spec/formal_specification.md and checking it as the item "Method and formalization" of the independent-check table requires.
 ```
-📄 `ledger/`(筛选记录)、`contribution_card.md`(M-v1,研究员写)、`method_changelog.md`(实验员写)。🚦 **你决定**:确认选哪一个。全部 BAD 时不降标准:带着失败原因回 5a,或请研究员分析根因、顾问给意见。落选的候选留作后备,论文里可如实报告筛了几个、为什么选这个。
+📄 `ledger/`(筛选记录)、`contribution_card.md`(M-v1)、`method_changelog.md`。🚦 **你决定**:确认选哪一个。全部 BAD 时不降标准:带着失败原因回 5a,或先分析根因、再用通用专业意见 prompt 要一份独立意见。落选的候选留作后备,论文里可如实报告筛了几个、为什么选这个。
 
 ---
 
 ## 阶段 C · 实验:设计 → 冻结 → 执行 → 改进(Step 8–12)
 
-**Step 8 🧪 实验员起草验证计划(按论文类型的反驳表;🔬 研究员核方法论)**
+**Step 8 起草验证计划(按论文类型的反驳表;独立核查方法论)**
 
 ```text
 Design validation experiments for the method in ./contribution_card.md. First classify the paper type (attack / defense / measurement / tool / CPS / IoT / ML-for-security / theory) and pick the matching row of the S4 refutation table in research_loop_protocol.md. Write ./validation_plan.md: per claim — the experiment or proof obligation, metrics, NUMERIC success criteria, strongest published baselines correctly tuned, ablations, statistical plan (seeds, repetitions, tests), and the artifact / open-science plan. Apply the evaluation-integrity rules (research_integrity_protocol.md §2): plan to report ALL testbeds/datasets/devices with regressions disclosed (no cherry-picking), fix a held-out split that method development never touches (it must be disjoint from the development data in ./screening_plan.md), and set a utility non-regression bound. Mark the file DRAFT.
 ```
 📄 `validation_plan.md (DRAFT)`
-🔬 研究员核方法论:通用核查 prompt,`<files>` = `validation_plan.md`,`<item>` = "Experiment design"(可行性、统计、对每个基线和候选公平、held-out 不相交)。
+独立核查方法论(新会话):通用核查 prompt,`<files>` = `validation_plan.md`,`<item>` = "Experiment design"(可行性、统计、对每个基线和候选公平、held-out 不相交)。
 
-**Step 9 🧭 顾问审设计并给专业意见 → 冻结** 🚦
+**Step 9 审设计并给专业意见(Reviewer #2 立场,新会话)→ 冻结** 🚦
 
 ```text
-Review ./validation_plan.md as Reviewer #2 and my research advisor, with the researcher's methodology check in ./verification/. Check: does each claim's validation survive the specific refutation a Big-4 reviewer of THIS paper type will attempt (adaptive adversary for defenses; real target end-to-end for attacks; artifact-ruling-out for measurement; real testbed + physical consequence for CPS; device diversity for IoT; base rates + temporal split for ML detection; proof for theory)? Are the success criteria numeric and pre-registered? Are the baselines the strongest published ones? Write your review and professional opinion to ./reviews/advisor_opinions.md. Do not change the criteria yourself — propose, and I decide.
+Review ./validation_plan.md as Reviewer #2 and my research advisor, with the methodology check in ./verification/. Check: does each claim's validation survive the specific refutation a Big-4 reviewer of THIS paper type will attempt (adaptive adversary for defenses; real target end-to-end for attacks; artifact-ruling-out for measurement; real testbed + physical consequence for CPS; device diversity for IoT; base rates + temporal split for ML detection; proof for theory)? Are the success criteria numeric and pre-registered? Are the baselines the strongest published ones? Write your review and professional opinion to ./reviews/advisor_opinions.md. Do not change the criteria yourself — propose, and I decide.
 ```
 🚦 **DESIGN FREEZE**:你批准后把文件头改为 `FROZEN <date>`。**此后成功标准终身不动;改进循环只许改方法。** 冻结的 `validation_plan.md` 就是这次实验的**预注册卡**(research_integrity_protocol.md §1):此后每个上报的数字都要能追溯到它;出结果后再动判据是 HARKing——只能走有记录的、人把关的 RE-FREEZE,不能悄悄改。
 
-**Step 10 🧪 实验员实现并运行(gpu1,tmux + 主机资源限制;实验员是台账和复现清单的唯一写入者;🔬 研究员先核查实现)**
+**Step 10 实现并运行(gpu1,tmux + 主机资源限制;运行前先独立核查实现)**
 
 ```text
-Implement and run the experiments in ./validation_plan.md (FROZEN) on gpu1. Implement first and stop for the researcher's implementation check (the S5 pre-run checks) before any run. Then re-run the strongest baseline in this environment and log it in ./ledger/ — every gain is measured against that reproduced number, never a paper-reported one. Screen candidate changes on a development subset (never the held-out split) before full runs. Maintain ./ledger/ as the provenance ledger: one entry per run with experiment id → claim id, planned vs executed (name every deviation), raw log path, verdict against the pre-registered criterion (MET / UNMET / INCONCLUSIVE), and any negative or surprising result. Numbers in any later document may come only from this ledger.
+Implement and run the experiments in ./validation_plan.md (FROZEN) on gpu1. Implement first and stop for the implementation check (the S5 pre-run checks) before any run. Then re-run the strongest baseline in this environment and log it in ./ledger/ — every gain is measured against that reproduced number, never a paper-reported one. Screen candidate changes on a development subset (never the held-out split) before full runs. Maintain ./ledger/ as the provenance ledger: one entry per run with experiment id → claim id, planned vs executed (name every deviation), raw log path, verdict against the pre-registered criterion (MET / UNMET / INCONCLUSIVE), and any negative or surprising result. Numbers in any later document may come only from this ledger.
 ```
-🔬 研究员运行前核查:通用核查 prompt,`<files>` = 代码(`src/` `experiments/` `tests/`)+ `validation_plan.md` `contribution_card.md` `security/`,`<item>` = "Implementation"(对照方法和威胁模型读代码;S5 运行前检查)。
+运行前独立核查(新会话):通用核查 prompt,`<files>` = 代码(`src/` `experiments/` `tests/`)+ `validation_plan.md` `contribution_card.md` `security/`,`<item>` = "Implementation"(对照方法和威胁模型读代码;S5 运行前检查)。
 📄 `ledger/`。你的动作:抽查日志与台账一致。
 
-**Step 11 🧪 实验员改进循环(仅当有 UNMET;🔬 研究员核查变更溯源)**
+**Step 11 改进循环(仅当有 UNMET;每次改动独立核查变更溯源)**
 
 ```text
-The criterion for <claim-k> is UNMET per ./ledger. Improve the method: name the deficiency with ledger evidence; make ONE targeted change with a mechanism hypothesis ("criterion X fails because Y; change Z addresses Y"); re-run only the affected experiments plus a regression check on previously-MET criteria; log M-v<N+1> in ./method_changelog.md (the researcher then updates the method description and version tag in ./contribution_card.md to match — the card always describes the current method). The success criteria in ./validation_plan.md are frozen — do not touch them. IF the change introduces a new MECHANISM (not tuning) — especially a substitute to rescue a failing result — it MUST first pass method_change_provenance.md: (1) scenario fidelity (does it still solve the ORIGINAL problem, or silently redefine it?); (2) prior-art identity (strip any new name and search — a renamed known method, e.g. a "new" OTA signing scheme = in-toto/SLSA/TUF/Uptane, is a RENAME not a contribution); (3) honest outcome: ADOPT+CITE with the novelty claim dropped, or a proven genuine delta re-verified NOVEL-WITHIN-SEARCH. Record the verdict (RENAME / GENUINE-DELTA / ADOPT-AND-CITE) in the changelog.
+The criterion for <claim-k> is UNMET per ./ledger. Improve the method: name the deficiency with ledger evidence; make ONE targeted change with a mechanism hypothesis ("criterion X fails because Y; change Z addresses Y"); re-run only the affected experiments plus a regression check on previously-MET criteria; log M-v<N+1> in ./method_changelog.md (the method description and version tag in ./contribution_card.md are updated to match once the change passes its check — the card always describes the current method). The success criteria in ./validation_plan.md are frozen — do not touch them. IF the change introduces a new MECHANISM (not tuning) — especially a substitute to rescue a failing result — it MUST first pass method_change_provenance.md: (1) scenario fidelity (does it still solve the ORIGINAL problem, or silently redefine it?); (2) prior-art identity (strip any new name and search — a renamed known method, e.g. a "new" OTA signing scheme = in-toto/SLSA/TUF/Uptane, is a RENAME not a contribution); (3) honest outcome: ADOPT+CITE with the novelty claim dropped, or a proven genuine delta re-verified NOVEL-WITHIN-SEARCH. Record the verdict (RENAME / GENUINE-DELTA / ADOPT-AND-CITE) in the changelog.
 ```
-🔬 研究员核查每次改动:通用核查 prompt,`<files>` = `method_changelog.md` 的新条目 + 改动的代码,`<item>` = "Method and formalization",并对照 `method_change_provenance.md` 复核三项检查和 RENAME / GENUINE-DELTA / ADOPT-AND-CITE 判定;通过后更新 `contribution_card.md` 的方法描述和版本号。
+每次改动独立核查(新会话):通用核查 prompt,`<files>` = `method_changelog.md` 的新条目 + 改动的代码,`<item>` = "Method and formalization",并对照 `method_change_provenance.md` 复核三项检查和 RENAME / GENUINE-DELTA / ADOPT-AND-CITE 判定;通过后更新 `contribution_card.md` 的方法描述和版本号。
 🚦 **3 轮硬上限**后停下,进 Step 12。
 
-**Step 12 🔬 研究员检查点分析(每 3 轮改进后,或改进达标后;Gate 3;🧭 顾问给意见)** 🚦
+**Step 12 检查点分析(每 3 轮改进后,或改进达标后;Gate 3;再要一份独立意见)** 🚦
 
 ```text
 Checkpoint analysis. First the direction check on the whole paper, not the local result (security-track gap_deep_dive_protocol.md Part C): (1) if every remaining expected result succeeds, which one piece of knowledge does the paper add, in one sentence; (2) which obstacle does our method cross that existing methods cannot, with evidence rather than hypothesis; (3) with the GPU-hours and calendar actually left, can the core claim get direct evidence, or are we adding proxy metrics? If (2) or (3) has no answer, the route is insufficient though the gap stands: recommend re-centring on the core or returning to S3, and say so before any local fix. The earlier Gate GO is not carried forward; the PI renews it. Then read ./validation_plan.md (FROZEN), ./ledger/, ./method_changelog.md. Is the method converging on the frozen criteria, or are we chasing? First diagnose the ROOT CAUSE of any unmet criterion from ./ledger/ (bug? mis-tuned baseline? wrong assumption? mechanism gap?) — a negative result is a lead to investigate, not a stopping point. Then recommend exactly one of: authorize 3 more iterations (pursue the root cause and improve) / pivot back to method design (replace an unpromising approach, keep the problem) / report what works and what does not — but ONLY once the root cause is understood and a fix is either found or proven out of reach, never as a "just honestly report the negative" shortcut (integrity holds: numbers from ./ledger, criteria frozen, no cherry-picking). Then stress-test the method + ledger package as if you were the panel: what is the fatal objection, if any, before we spend effort writing the paper? Write the analysis to ./verification/12-checkpoint.md and update the evidence and status lines in ./claims.md.
 ```
-🧭 顾问给意见:通用专业意见 prompt,`<step / gate>` = Step 12 / Gate 3,`<files>` = `validation_plan.md` `ledger/` `method_changelog.md` `verification/12-checkpoint.md` `claims.md`(统计从 ledger 原始输出重算;每条 claim 对照证据挑战)。
+独立意见(新会话):通用专业意见 prompt,`<step / gate>` = Step 12 / Gate 3,`<files>` = `validation_plan.md` `ledger/` `method_changelog.md` `verification/12-checkpoint.md` `claims.md`(统计从 ledger 原始输出重算;每条 claim 对照证据挑战)。
 🚦 **你决定**:继续 / pivot / 如实报告。
 
-**Step 12.5 🧪 实验员消融与简化(所有判据达标后必做——即使第一次就达标、没进过改进循环;🔬 研究员分析)**
+**Step 12.5 消融与简化(所有判据达标后必做——即使第一次就达标、没进过改进循环;结果在新会话里重算)**
 
 ```text
-All frozen criteria in ./validation_plan.md are MET per ./ledger. Run S6a from research_loop_protocol.md: (1) run the pre-registered ablations, one component at a time, and log each in ./ledger/; (2) if a component does not contribute, propose the simplified method — it replaces the current one ONLY if strictly better (or equal and simpler) on development data under the pre-registered metric, otherwise keep the current method; (3) if the method was replaced, re-run the ablations on the new method and update ./method_changelog.md to the new version (the researcher updates ./contribution_card.md). Do not touch the held-out split. If more than one candidate was GOOD, confirm which one was selected on development data and why (ledger entry). End with the source-of-gain table.
+All frozen criteria in ./validation_plan.md are MET per ./ledger. Run S6a from research_loop_protocol.md: (1) run the pre-registered ablations, one component at a time, and log each in ./ledger/; (2) if a component does not contribute, propose the simplified method — it replaces the current one ONLY if strictly better (or equal and simpler) on development data under the pre-registered metric, otherwise keep the current method; (3) if the method was replaced, re-run the ablations on the new method and update ./method_changelog.md to the new version (./contribution_card.md is updated in the analysis that follows). Do not touch the held-out split. If more than one candidate was GOOD, confirm which one was selected on development data and why (ledger entry). End with the source-of-gain table.
 ```
 📄 `ledger/` 里的消融记录 + source-of-gain 表。这是论文消融表的唯一来源。
-🔬 研究员分析:从 `ledger/` 原始输出重算消融结果和 source-of-gain 表,写进 `claims.md`;方法若被替换,更新 `contribution_card.md`。
+分析(新会话):从 `ledger/` 原始输出重算消融结果和 source-of-gain 表,写进 `claims.md`;方法若被替换,更新 `contribution_card.md`。
 
 ---
 
 ## 阶段 D · 论文与评审循环(Step 13–17)
 
-**Step 13 🔬 研究员写论文(先过 Gate 4;🧭 顾问核对引用)**
+**Step 13 写论文(先过 Gate 4;写完独立核对引用)**
 
-写之前先过 Gate 4:🧭 顾问用通用专业意见 prompt,`<step / gate>` = Gate 4,`<files>` = `contribution_card.md` `claims.md`(安全社区为什么在乎?之前不知道什么?贡献属于哪一类?Reviewer #2 先打哪里?)。答不出令人信服的答案就不开写。
+写之前先过 Gate 4:在新会话里用通用专业意见 prompt,`<step / gate>` = Gate 4,`<files>` = `contribution_card.md` `claims.md`(安全社区为什么在乎?之前不知道什么?贡献属于哪一类?Reviewer #2 先打哪里?)。答不出令人信服的答案就不开写。
 
-同一道门还要过**研究标准核查**的全部 12 项(`research_standard_check.md`):🧭 Reviewer #2 在只看文件的新会话里打分,结果追加到 `reviews/standard_check.md`。四个核心项(威胁模型、新颖性、方法、评估)里有 0 分就不开写;其他项的 0 分变成投稿前必须关掉的任务。
+同一道门还要过**研究标准核查**的全部 12 项(`research_standard_check.md`):以 Reviewer #2 的立场在只看文件的新会话里打分,结果追加到 `reviews/standard_check.md`。四个核心项(威胁模型、新颖性、方法、评估)里有 0 分就不开写;其他项的 0 分变成投稿前必须关掉的任务。
 
 ```text
 As Reviewer #2, run the research standard check (research_standard_check.md) at Gate 4 on this project. Read only the files. Answer the ten questions first, then score all twelve rows 0-2, with a file-and-section or ledger pointer for every 2. Append the result to ./reviews/standard_check.md, list one numbered task per row scored 0 or 1, and report any zero in a core row (3-6) first.
@@ -404,11 +377,11 @@ ars-full — target venue: <venue year>
 Materials: ./contribution_card.md (claims spine, current method version), ./method_changelog.md (what changed and why), ./ledger/ (all numbers), ./validation_plan.md, ./research_question.md, ./literature.md and ./gap_registry.md (related work).
 Security-paper structure (Intro / Threat Model / Design / Implementation / Evaluation / Discussion / Related Work / Ethics Considerations), numeric citations, double-blind, within the venue page budget. Every number must trace to a ledger entry. Output ./paper.tex.
 ```
-📄 `paper.tex`。🧭 顾问随后逐句核对引用(SUPPORTED / PARTIALLY SUPPORTED / UNSUPPORTED),结果写进 `reviews/`。
+📄 `paper.tex`。随后在新会话里逐句核对引用(SUPPORTED / PARTIALLY SUPPORTED / UNSUPPORTED),结果写进 `reviews/`。
 
 > 可选润色:草稿成形后跑一遍 **`academic-humanizer`**(security 校准见 `security_humanizing_overlay.md`)——去 AI 味、把动词强度对齐证据,**只降不升(never inflate)**,绝不动数字 / 引用 / CVE-ATT&CK id / scope hedge。这是**内容冻结后**的语言润色,不是改内容;会议论文跳过 Layer 6(NSF/NIH grant 模式)。
 
-**Step 14 🧭 Reviewer #2 首轮评审(自动建档;🧪 实验员对同一稿第二读,列出分歧)**
+**Step 14 Reviewer #2 首轮评审(新会话;自动建档;另开一个新会话对同一稿第二读,列出分歧)**
 
 ```text
 ars-reviewer — target venue: <venue year>, paper: ./paper.tex
@@ -416,7 +389,7 @@ ars-reviewer — target venue: <venue year>, paper: ./paper.tex
 📄 `ars-review/round-1/`:`decision.md`(判定 + 编号任务清单)、`compliance.md`(Phase-0 表)、稿件快照、`state.json`。
 你的动作:**先看 Phase-0**——有 FAIL 先修合规(桌拒救不回来);再看任务清单。核对一眼 `round-1/` 里的实际文件名(agent 未必严格照约定命名)。
 
-**Step 15 🔬 研究员按清单修改 + 写 changelog**(实验项交 🧪 实验员,由 🔬 研究员核查;通用版:不必先自己读 round-N 的文件)
+**Step 15 按清单修改 + 写 changelog**(实验项走 Step 10–11,照样先独立核查;通用版:不必先自己读 round-N 的文件)
 
 ```text
 A reviewer round has just been written to ./ars-review/. Find the latest round-N/ directory and read everything in it (the decision/review file, any verdict or traceability record, the compliance check).
@@ -429,49 +402,49 @@ Phase 3 — STOP: for each cluster-C item say in one line whether it is load-bea
 
 Throughout: maintain ./ars-review/round-N/changelog.md with one line per item `ID → CHANGE | ANSWER | LIMITATION → section/line or response.md`; experiment items must later cite their ledger run; re-scoped items must read `substituted: <what> — reason: <why>`. Manuscript numbers only from ./ledger/. End with: done / awaiting my decision / page count.
 ```
-🚦 Phase 3 停下后你回复决定(如 `Run REV-001, REV-002; re-scope REV-006`),它继续执行 cluster C(实验项交 🧪 实验员,走 Step 10–11 的台账规则)。**cluster D(方法本身被判弱)不在稿子里修**:回 Step 11 改方法(过 provenance guard)→ 新方法只有在开发集上严格更好才替换,否则保留原方法并把异议写成 limitation / 收窄 claim → 若方法变了,重跑 Step 12.5 消融 → 重写受影响章节 → 再 Step 16。上限 2 轮,之后停下:🧭 顾问给意见,🚦 你决定。
+🚦 Phase 3 停下后你回复决定(如 `Run REV-001, REV-002; re-scope REV-006`),它继续执行 cluster C(实验项走 Step 10–11 的台账规则)。**cluster D(方法本身被判弱)不在稿子里修**:回 Step 11 改方法(过 provenance guard)→ 新方法只有在开发集上严格更好才替换,否则保留原方法并把异议写成 limitation / 收窄 claim → 若方法变了,重跑 Step 12.5 消融 → 重写受影响章节 → 再 Step 16。上限 2 轮,之后停下:用通用专业意见 prompt 要一份独立意见,🚦 你决定。
 📄 `round-N/changelog.md`。规则:实验项必须引用 ledger run;替代方案必须显式写明,不许静默跳过。
 
-**Step 16 🧭 Reviewer #2 零参数复审 → 循环至收敛**
+**Step 16 Reviewer #2 零参数复审 → 循环至收敛**
 
 ```text
 ars-reviewer re-review
 ```
-它从工作区读 venue/清单/路径,优先采用研究员写的 `changelog.md`;ANSWER 项只判 `response.md` 里的回答是否成立,不要求在论文里加字;只逐项判 RESOLVED / NOT;禁止对旧文本提新异议;输出到 `round-2/`。**重复 Step 15–16 直到 CONVERGED。**
+它从工作区读 venue/清单/路径,优先采用 Step 15 写的 `changelog.md`;ANSWER 项只判 `response.md` 里的回答是否成立,不要求在论文里加字;只逐项判 RESOLVED / NOT;禁止对旧文本提新异议;输出到 `round-2/`。**重复 Step 15–16 直到 CONVERGED。**
 
-**Step 16.5 🔬 研究员冷读(收敛后、终审前;交给一个从没看过审稿轮的新子代理)**
+**Step 16.5 冷读(收敛后、终审前;交给一个从没看过审稿轮的新子代理)**
 
 ```text
 Cold read before the final review. Start a fresh subagent and give it only ./paper.tex (no ./ars-review/, no history). Ask it to read as a reader at the target venue and list every passage that sounds like a reply to an unseen reviewer, every caveat or scope hedge stated in more than one place, and every hedge stack (security-track major_revision_playbook.md §6). Then rewrite each listed passage into plain paper prose, merge repeated caveats into one place, or move the text to the latest ./ars-review/round-N/response.md. Do not change claims, numbers, or the one statement of each scope hedge. Then run the scope-drift check: compare the abstract's and introduction's claims with ./claims.md scope v1 (Gate 4) and the gap card v3 boundary in ./gap_registry.md, and list every claim now smaller than the gap it was written to fill, for the PI to decide (gap_deep_dive_protocol.md Part B). Write ./ars-review/cold-read.md (passage → action) and report the net word change.
 ```
 📄 `ars-review/cold-read.md`。为什么需要:几轮审稿后,论文容易写满只为回应审稿人的辩护句;Step 17 的终审者若看过每一轮,就察觉不到。冷读用的是没看过审稿的新眼睛。
 
-**Step 17 🧭 Reviewer #2 投稿前终审(高利害;尽量换不同的模型家族;记录里写明终审者是否看过此前的审稿轮:看过就是最终检查、不是盲审)**
+**Step 17 Reviewer #2 投稿前终审(高利害;尽量换不同的模型家族;记录里写明终审者是否看过此前的审稿轮:看过就是最终检查、不是盲审)**
 
 ```text
 ars-reviewer — target venue: <venue year>, paper: ./paper.tex, final review
 Final pass before submission: run Phase-0, the security sprint contract, and the full five-persona panel with the venue's exact decision vocabulary. State in the record whether this session saw the review rounds in ./ars-review/: if it did, this is a final check, not a blind review. Judge the paper as it now stands, not only the items raised before.
 ```
-🚦 **你决定**:投,或再修一轮。终审者跑过审稿轮时,这次终审不是盲审;它的独立性来自分工:终审者没写论文、没跑实验。prompt 让终审者自己在记录里写明看没看过审稿轮。
+🚦 **你决定**:投,或再修一轮。终审的会话看过审稿轮时,这次终审不是盲审;它的独立性来自新会话和不同的模型家族:它没写论文、没跑实验。prompt 让它自己在记录里写明看没看过审稿轮。
 
 - **预期管理:终审可能给出 Major Revision——这不与 re-review 的 CONVERGED 矛盾。** re-review 只判冻结清单(收敛机制),
   终审是全新 7 维度全面评审(覆盖机制),会发现 round-1 从未列出的问题。处理:把它当作**新的冻结清单**跑一个
   收缩周期(Step 15 → 16 re-review → 收敛),再让 Reviewer #2 终审一次。**停止规则**:收敛后的全新终审最多两次;
-  若第二次仍产生**不同种类**的新 must-fix,视为审稿人方差而非论文缺陷——参考顾问的意见,由你决定是否投稿。真实 PC 也互不一致;
-  两个 Accept 级判定 + 一个异议是正常可投状态。让研究员用 Step 15 提示词读取新轮次,并按「覆盖缺口 /
+  若第二次仍产生**不同种类**的新 must-fix,视为审稿人方差而非论文缺陷——参考一份独立意见(通用专业意见 prompt),由你决定是否投稿。真实 PC 也互不一致;
+  两个 Accept 级判定 + 一个异议是正常可投状态。用 Step 15 提示词读取新轮次,并按「覆盖缺口 /
   重提已解决项 / 重提有意重定范围项」分类后再决定修哪些、驳哪些。
 
 ---
 
-**Step 17.2 🧪 实验员投稿前完整性审计 + artifact 打包(两个交付物:论文 和 代码;🔬 研究员干净检出重跑)**
+**Step 17.2 投稿前完整性审计 + artifact 打包(两个交付物:论文 和 代码;独立核查从干净检出重跑)**
 
 ```text
 Run the pre-submission 4-check audit from research_integrity_protocol.md §3 and write the result to ./ledger/audit.md: (1) score re-verification — from a clean checkout of the artifact, run its own scripts and confirm every number in ./paper.tex reproduces; (2) specification compliance — the code obeys the task rules and the threat model as stated; (3) reference verification — every citation exists and every CVE / ATT&CK id resolves; (4) method-code alignment — compare the Method section against the code and list every mismatch. Then package the artifact: code as run, scripts that regenerate every table and figure from the raw outputs, a README with exact commands and environment, anonymized for double-blind review. Report PASS/FAIL per check; do not fix silently — list what failed.
 ```
-🔬 研究员核查:从干净检出把 4 项审计重跑一遍(通用核查 prompt,`<item>` = "Reproducibility")。
+独立核查(新会话):从干净检出把 4 项审计重跑一遍(通用核查 prompt,`<item>` = "Reproducibility")。
 🚦 任何一项 FAIL 都先修再投。📄 `ledger/audit.md` + 打包好的 artifact 目录。
 
-**Step 17.5 🔬 研究员每轮评审 / 投稿决定后:蒸馏经验(L2 retrospective)**
+**Step 17.5 每轮评审 / 投稿决定后:蒸馏经验(L2 retrospective)**
 
 ```text
 Run the S8.5 retrospective: distill this review round / decision into
@@ -489,37 +462,37 @@ released artifact match the paper's method? Record any near-miss.
 
 ## 阶段 E · 投稿与真实评审(Step 18–19)
 
-**Step 18 🧭 顾问投稿规划(🔬 研究员核对截稿日期)**
+**Step 18 投稿规划(独立核对截稿日期)**
 
 ```text
 Plan my submission to <venue>: which cycle, deadline only from deadlines_current.md (refresh if stale), a work-back schedule, and the submission-logistics checklist for this venue (registration freeze, per-author cap, per-author attestations, artifact deadline). Write it to ./reviews/submission_plan.md.
 ```
-🔬 研究员核对:计划里的每个日期都和 `security-track/references/deadlines_current.md` 一致(Fetched 超过 7 天先刷新再核对)。
+独立核对(新会话):计划里的每个日期都和 `security-track/references/deadlines_current.md` 一致(Fetched 超过 7 天先刷新再核对)。
 🚦 **你决定**:投哪轮。
 
 **Step 19 真实审稿意见到达**
 
-🔬 研究员(revision coach;🧭 顾问对 rebuttal 草稿给意见):
+revision coach(rebuttal 草稿另在新会话里审):
 
 ```text
 ars-revision-coach — venue: <venue year>, decision: <decision tier>
 <paste the decision letter verbatim>
 Produce the Revision Roadmap and the response-package structure for this venue's decision tier (verbatim criteria + change list + per-criterion mapping + diff), plus a work-back schedule against the resubmission window.
 ```
-rebuttal 草稿写好后:🧭 `ars-rebuttal-audit — venue: <venue year>` + 意见 + 草稿(venue 硬规则:S&P 500 词、禁未经要求的新材料)。多轮机制细节见 `major_revision_playbook.md`。
+rebuttal 草稿写好后,在新会话里:`ars-rebuttal-audit — venue: <venue year>` + 意见 + 草稿(venue 硬规则:S&P 500 词、禁未经要求的新材料)。多轮机制细节见 `major_revision_playbook.md`。
 
 ---
 
 ## 随手工具(不走全流程时)
 
-| 需要 | 用法 | 谁 |
-|---|---|---|
-| 精读单篇论文(非综述) | `Peruse this paper: <path> — full single-paper dissection` | 🧪/🔬 |
-| 快速三维扫一批论文 | `ars-3w <主题>`(WHY/HOW/WHAT 筛选) | 🔬 |
-| 查某子领域的审稿门槛 | 直接问「NDSS 对 side-channel 论文的评估门槛」(读 knowledge_index) | 🔬 |
-| 只查截稿/选会 | 直接问(日历自动刷新,>7 天先重拉) | 🧭(🔬 核对日期) |
-| 改方法时防"偷梁换柱" | 自动触发:改进/替换方法时走 method_change_provenance(剥名搜先例→RENAME 判定) | 🧪(🔬 核查) |
-| 自检 skill 是否完好 | `bash security-track/tests/run_all_checks.sh`(behavior + workspace + knowledge 三项静态校验) | 你 |
+| 需要 | 用法 |
+|---|---|
+| 精读单篇论文(非综述) | `Peruse this paper: <path> — full single-paper dissection` |
+| 快速三维扫一批论文 | `ars-3w <主题>`(WHY/HOW/WHAT 筛选) |
+| 查某子领域的审稿门槛 | 直接问「NDSS 对 side-channel 论文的评估门槛」(读 knowledge_index) |
+| 只查截稿/选会 | 直接问(日历自动刷新,>7 天先重拉;日期对照 `deadlines_current.md` 核对) |
+| 改方法时防"偷梁换柱" | 自动触发:改进/替换方法时走 method_change_provenance(剥名搜先例→RENAME 判定;每次改动独立核查,见 Step 11) |
+| 自检 skill 是否完好 | `bash security-track/tests/run_all_checks.sh`(behavior + workspace + knowledge 三项静态校验) |
 
 ## 冷启动与维护
 

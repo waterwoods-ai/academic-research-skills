@@ -1,10 +1,7 @@
 # QuickStart — 安全顶会研究,5 分钟上手
 
 > 一页纸让你跑起来。完整 19 步分步指南见 [`HOWTO.md`](HOWTO.md)。
-> 三个角色:🧭 顾问 + Reviewer #2(定总体计划、给专业意见、审稿;不写代码)·
-> 🔬 研究员(兼协调:拆子计划、想法、方法论与新颖性核查、结果分析、写论文)·
-> 🧪 实验员(想法、提出新方法、跑全部实验)。谁都不核查自己的工作。只有一个工具也能用(见文末)。
-> 角色是职能,不绑定工具。哪个 agent 担任哪个角色,由你写在项目的 `CLAUDE.md` / `AGENTS.md` 的 "Roles in this project" 一栏。一个 agent 可以兼多个角色,但核查不能在产出该工作的会话里做:换一个新会话,只给它文件;投稿前终审尽量换不同的模型家族。
+> 一条流程,一个 agent 就能跑完。凡是"独立核查"的步骤,都换一个新会话、只给它文件,有条件就换不同的模型家族;谁也不核查自己刚产出的东西。只有一个工具也能用(见文末)。
 
 ---
 
@@ -20,7 +17,7 @@
 mkdir my-paper && cd my-paper
 cp security-track/templates/project-anchor-CLAUDE.md ./CLAUDE.md   # Claude 读
 cp security-track/templates/project-anchor-AGENTS.md ./AGENTS.md   # Codex/opencode 读
-# 编辑两个文件,填三行:target venue / 当前阶段 / 论文路径;再在 "Roles in this project" 一栏写明哪个 agent 担任哪个角色
+# 编辑两个文件,填三行:target venue / 当前阶段 / 论文路径
 ```
 
 **3. 冒烟测试**(在项目目录里问一句,验证 skill 生效)
@@ -35,23 +32,23 @@ What is the NDSS Major Revision process, and which Big-4 venues still have one?
 
 | 你在做什么 | 复制这段(前缀:Claude 用 `/ars-`,Codex/opencode 用裸别名) |
 |---|---|
-| **研究总体规划** 🧭🚦 | `As my research advisor, write ./research_plan.md …`(HOWTO Step 0.5;研究员核查后拆成子计划 `subplans/`;确定 RQ 后 Step 4.5 再修订) |
-| **还没有题目** 🔬 | `find-research-topic <大方向>`(HOWTO Step 1a,仅 Claude Code;从高引论文和反对它们的论文出发,画出争议点和共识,再切分出 3–7 个候选题目;论文和 LEAD gap 直接写进 `literature.md` / `gap_registry.md`) |
-| **找课题** 🔬 | `ars-lit-review <你的方向>, ensure broad coverage`(Step 1b;有 1a 的文件就从它们接着做,否则 ARS 自己检索) |
-| **定课题** 🧭🔬🚦 | `Verify the research topic viability (go/no-go): <RQ>` |
-| **从零提方法** 🧪 | `Run novelty-engine candidate generation for the RQ in ./research_question.md`(三条生成路线:假设、基线局限、观察;最多留 3 个候选;完整 prompt 见 HOWTO Step 5a → 5b 候选卡 → 7.5 筛选选定 1 个) |
-| **评自己的方法** 🔬 | `Evaluate the novelty and contribution of my method: <描述>` |
-| **查某个想法是否已发表** 🔬 | `novelty-filter <基线论文>`(仅 Claude Code;只过滤、不生成) |
+| **研究总体规划** 🚦 | `As my research advisor, write ./research_plan.md …`(HOWTO Step 0.5;独立核查后拆成子计划 `subplans/`;确定 RQ 后 Step 4.5 再修订) |
+| **还没有题目** | `find-research-topic <大方向>`(HOWTO Step 1a,仅 Claude Code;从高引论文和反对它们的论文出发,画出争议点和共识,再切分出 3–7 个候选题目;论文和 LEAD gap 直接写进 `literature.md` / `gap_registry.md`) |
+| **找课题** | `ars-lit-review <你的方向>, ensure broad coverage`(Step 1b;有 1a 的文件就从它们接着做,否则 ARS 自己检索) |
+| **定课题** 🚦 | `Verify the research topic viability (go/no-go): <RQ>` |
+| **从零提方法** | `Run novelty-engine candidate generation for the RQ in ./research_question.md`(三条生成路线:假设、基线局限、观察;最多留 3 个候选;完整 prompt 见 HOWTO Step 5a → 5b 候选卡 → 7.5 筛选选定 1 个) |
+| **评自己的方法** | `Evaluate the novelty and contribution of my method: <描述>` |
+| **查某个想法是否已发表** | `novelty-filter <基线论文>`(仅 Claude Code;只过滤、不生成) |
 | **精读一篇论文** | `Peruse this paper: <path> — full single-paper dissection` |
-| **设计实验** 🧪🔬🧭🚦 | `Design validation experiments for this method`(研究员核方法论、顾问审后你标 FROZEN) |
-| **跑实验** 🧪 | `Implement and run the experiments`(在 gpu1 上;研究员先核代码;数字只进 `./ledger/`) |
-| **写论文** 🔬 | `ars-full — target venue: <venue>` |
-| **模拟审稿** 🧭 | `ars-reviewer — target venue: <venue>, paper: ./paper.tex` |
-| **改完复审** 🧭 | `ars-reviewer re-review`(零参数,读 `ars-review/`) |
-| **对照研究标准核查项目** 🧭🚦 | `As Reviewer #2, run the research standard check (research_standard_check.md) on this project …`(HOWTO Step 3 / Step 13:Gate 1 查设计项,开写前查全部 12 项;核心项有 0 分不放行) |
-| **投稿前终审** 🧭🚦 | `ars-reviewer — target venue: <venue>, final review`(尽量换不同的模型家族;记录里写明终审者是否看过此前的审稿轮,看过就不是盲审) |
-| **投稿规划** 🧭🚦 | `Plan my submission to <venue>` |
-| **收到审稿意见** 🔬 | `ars-revision-coach — venue: <venue>, decision: <判定档>` + 粘意见 |
+| **设计实验** 🚦 | `Design validation experiments for this method`(新会话独立核查方法论、审过设计后你标 FROZEN) |
+| **跑实验** | `Implement and run the experiments`(在 gpu1 上;运行前先在新会话独立核查代码;数字只进 `./ledger/`) |
+| **写论文** | `ars-full — target venue: <venue>` |
+| **模拟审稿** | `ars-reviewer — target venue: <venue>, paper: ./paper.tex` |
+| **改完复审** | `ars-reviewer re-review`(零参数,读 `ars-review/`) |
+| **对照研究标准核查项目** 🚦 | `As Reviewer #2, run the research standard check (research_standard_check.md) on this project …`(HOWTO Step 3 / Step 13:Gate 1 查设计项,开写前查全部 12 项;核心项有 0 分不放行) |
+| **投稿前终审** 🚦 | `ars-reviewer — target venue: <venue>, final review`(尽量换不同的模型家族;记录里写明终审者是否看过此前的审稿轮,看过就不是盲审) |
+| **投稿规划** 🚦 | `Plan my submission to <venue>` |
+| **收到审稿意见** | `ars-revision-coach — venue: <venue>, decision: <判定档>` + 粘意见 |
 
 🚦 = 你拍板的门(agent 只提名)。
 
@@ -77,7 +74,7 @@ What is the NDSS Major Revision process, and which Big-4 venues still have one?
 
 ## 只有一个工具?
 
-- **只有 Claude Code**:三个角色的步骤都在这跑(前缀 `/ars-*`);每次核查和审稿都换新会话,投稿前终审有条件就换不同的模型家族。
+- **只有 Claude Code**:全程都在这跑(前缀 `/ars-*`);每次核查和审稿都换新会话,投稿前终审有条件就换不同的模型家族。
 - **只有 Codex**:全程裸别名(`ars-reviewer ...`,**不要加斜杠**);每次核查和审稿都换新会话,投稿前终审有条件就换不同的模型家族。
 
 下一步:打开 [`HOWTO.md`](HOWTO.md) 看完整 19 步 + 每步的产出物和决定门。

@@ -322,9 +322,9 @@ for results, not for defence.
 and before the final review, a fresh agent that has never seen
 `ars-review/` (a new session given only the paper) reads it as a
 venue reader would and lists every passage that sounds like a reply to an
-unseen reviewer, plus repeated caveats and hedge stacks. The Researcher then
-rewrites each into plain paper prose, merges it into one place, or moves
-it to the response file. Claims, numbers and the one statement of each
+unseen reviewer, plus repeated caveats and hedge stacks. Each is then
+rewritten into plain paper prose, merged into one place, or moved
+to the response file. Claims, numbers and the one statement of each
 scope hedge do not change. The same agent runs the scope-drift check: it compares
 the abstract's and introduction's claims with `claims.md` scope v1 and the gap card
 v2 boundary and lists every claim now smaller than the gap it was written to fill;

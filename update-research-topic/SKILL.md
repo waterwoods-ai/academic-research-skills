@@ -3,7 +3,7 @@ name: update-research-topic
 description: Use when the user asks to update, refresh or re-check a research topic, gap or paper idea that is already being worked on, to find out what has been published in the area since the last search, or whether someone else has already published the same idea (scooped, overtaken, concurrent work); also before a gate, before drafting, before a submission and before a resubmission.
 argument-hint: "<project folder or topic> [since YYYY-MM-DD]"
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   last_updated: "2026-12-09"
   status: active
   data_access_level: raw
@@ -70,7 +70,7 @@ The first run on a project starts its window at the date of the gap deep-dive (o
 3. **"Nothing new" is a statement about a search.** Write it as "no new work that touches the core claim in N queries across <indexes>, window <from> to <date>". A request that failed is no answer; it is not zero results. Papers under review and unindexed preprints are invisible to every tool.
 4. **Queries are keywords and alternative names.** Never paste the project's unpublished claim, abstract, results or draft text into a search service or an LLM tool.
 5. **Preprints count.** A reviewer who has read an arXiv paper will raise it. Record its version and date. Whether a venue treats it as concurrent work comes from that venue's call for papers, never from memory.
-6. **The verdict on the topic is the PI's.** The Researcher reports, the Advisor checks every overlap card with outcome PARTIAL or FILLED, the PI decides. Do not continue building on a claim marked PARTIAL or FILLED while the decision is open.
+6. **The verdict on the topic is the PI's.** Every overlap card with outcome PARTIAL or FILLED gets an independent check (a fresh session that sees only the files), then the PI decides. Do not continue building on a claim marked PARTIAL or FILLED while the decision is open.
 7. **Ask before anything paid or outward-facing:** Elicit paid runs, Litmaps Monitor, Elicit Alerts (rules of `find-research-topic`). Never delete or edit the user's existing maps, tags or collections.
 8. **Do not weaken the claim to keep it.** A new paper that covers part of the claim leads to a logged scope change with its evidence (`gap_deep_dive_protocol.md` Part B), a direction check, or a replacement gap. Rewording the claim so that the new paper no longer touches it is none of these.
 
@@ -132,8 +132,8 @@ One overlap card per `near` paper, from the full text: what it claims, on which 
 | `COMPARE` | a method, dataset or result that a reviewer will expect us to compare with | add it to the baselines in `evidence_bar.md`; reproduce it before claiming an advantage |
 | `USE` | an artifact, dataset, finding or stated limitation that helps the project | record what is used; its untested limitations are sliced like any anchor claim |
 | `RING` | delivers part of the ring; the core claim stands | scope ledger entry with direction and evidence (Part B) |
-| `PARTIAL` | delivers part of the core claim, or the core at smaller depth | the Advisor checks the card; direction check (Part C); PI decides |
-| `FILLED` | delivers the core claim at comparable depth | the Advisor checks the card; the gap goes to `abandoned.md` with the filling paper; replacement loop (Part A3); PI decides |
+| `PARTIAL` | delivers part of the core claim, or the core at smaller depth | independent check of the card; direction check (Part C); PI decides |
+| `FILLED` | delivers the core claim at comparable depth | independent check of the card; the gap goes to `abandoned.md` with the filling paper; replacement loop (Part A3); PI decides |
 
 "Comparable depth" is judged on the rows of the evidence bar: systems, scale, baselines, adversary. A paper that makes the same claim on weaker evidence is `PARTIAL`, and the difference in evidence is then what the project has to deliver.
 
@@ -179,7 +179,7 @@ Give the user: the status in one sentence with the search it rests on; each `nea
 
 | Item | Content |
 |------|---------|
-| Skill Version | 1.1.1 |
+| Skill Version | 1.1.2 |
 | Last Updated | 2026-12-09 |
 | Maintainer | Tom |
 | Dependent Skills | security-track (gap deep-dive protocol, evidence bar), find-research-topic (tool notes, ledgers) |

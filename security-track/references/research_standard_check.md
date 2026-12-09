@@ -72,7 +72,7 @@ Rows 3 to 6 are the **core rows**.
 |---|---|---|
 | **Gate 1** (before any build) | 1, 2, 3, 4, and 5, 6, 9, 12 as designed (the closing experiment and the ethics analysis exist on paper) | No zero in a core row; a zero sends the project back to the stage that owns the row |
 | **Gate 4** (before drafting) | All twelve | No zero in a core row; no drafting until it is repaired or the PI overrides |
-| **Portfolio check** (when the PI asks) | Before Gate 1: rows 1 to 4 and 9. Between Gate 1 and a draft: the Gate 1 rows. From a draft onward: all twelve | Reported in the lab's portfolio file; changes no gate |
+| **Portfolio check** (when the PI asks) | Before Gate 1: rows 1 to 4 and 9. Between Gate 1 and a draft: the Gate 1 rows. From a draft onward: all twelve | Reported in the portfolio file; changes no gate |
 
 **The zero rule is binding.** A zero in novelty, threat model, method or evaluation
 means the research design needs work before the paper is polished. The gate does not
@@ -86,11 +86,11 @@ submission. A 1 becomes a task with no deadline attached by this check.
 
 ## Who scores
 
-The role that did not build the work: the Advisor as Reviewer #2, in a session that
-sees the files and not the producer's reasoning (`lab_orchestration_protocol.md`).
-The Researcher supplies a list of pointers only, no argument. With one agent, the
-check runs in a fresh session. The scorer answers the ten questions below in one line
-each before scoring.
+A session that did not build the work: a fresh session that sees the files and not
+the producer's reasoning, of a different model family when one is available
+(`gates_and_registers.md`, principle 1). It may be handed a list of pointers, never
+an argument. The scorer answers the ten questions below in one line each before
+scoring.
 
 ## Ten questions before the score
 
@@ -133,5 +133,5 @@ Tasks: <numbered, one per row scored 0 or 1>
 PI decision: <pass / back to stage / override, with the PI's words>
 ```
 
-The lab's portfolio file carries, per project, the date, the total, the four core
+The portfolio file carries, per project, the date, the total, the four core
 scores and the open tasks of the latest run.

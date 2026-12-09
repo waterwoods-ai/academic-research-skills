@@ -43,7 +43,7 @@ FILLED-FOR-US (`gap_deep_dive_protocol.md` test 3), whatever its novelty.
 
 ## 3. The evidence bar: exemplars and the type's defect list, set before the build
 
-At S1.5, with the gap card, the Researcher writes `evidence_bar.md`. It has two parts and the
+At S1.5, with the gap card, write `evidence_bar.md`. It has two parts and the
 closing experiment must pass both.
 
 **Part A, exemplars: how much evidence.**
@@ -108,8 +108,8 @@ list in `evidence_bar.md`.
 **If the closing experiment cannot pass both parts,** with its cost, the PI decides
 before any build: tier-2 target by decision, or the project does not start.
 
-Gate 1 refuses a project whose `evidence_bar.md` lacks either part. The Advisor checks the
-file at the gap pre-review: are the exemplars of the same type, and is any Part B item
+Gate 1 refuses a project whose `evidence_bar.md` lacks either part. The gap pre-review checks the
+file: are the exemplars of the same type, and is any Part B item
 answered by a limitation instead of evidence.
 
 ## 4. Time goes to evidence
@@ -121,10 +121,10 @@ answered by a limitation instead of evidence.
 | Writing | last ~3 weeks | draft |
 | Internal review | at most 3 rounds | submission decision |
 
-Agent effort follows the same split: the Researcher and the Experimenter spend most
-of their hours collecting evidence (scanning the ecosystem, reproducing baselines,
-running experiments, preparing disclosures); the Advisor spends most of its hours
-attacking the gap and the closing experiment before the build.
+Agent effort follows the same split: most hours go to collecting evidence (scanning
+the ecosystem, reproducing baselines, running experiments, preparing disclosures),
+and review effort goes first to attacking the gap and the closing experiment before
+the build.
 
 ## 5. No headline result, no paper
 
@@ -163,12 +163,12 @@ scores moved up and whether a reviewer argued for the paper. A paper that return
 a second venue with the same evidence concerns has not been revised; it has been
 reworded.
 
-## Who does what
+## Checks and decisions
 
-| Item | Does | Checks | Decides |
-|---|---|---|---|
-| Active list, freezes | PI | Researcher (reports stale ACTIVE projects) | PI |
-| Evidence bar: three exemplars and the type's defect list | Researcher | Advisor (gap pre-review) | PI at Gate 1 |
-| Headline date and its decision | Researcher (direction check) | Advisor (opinion) | PI |
-| Round cap, human read | Researcher (counts, stops at 3) | Advisor | PI |
-| Calibration record, resubmission table | Researcher | Advisor | PI before resubmission |
+| Item | Independent check | Decides |
+|---|---|---|
+| Active list, freezes | A stale ACTIVE project is reported to the PI | PI |
+| Evidence bar: three exemplars and the type's defect list | The gap pre-review | PI at Gate 1 |
+| Headline date and its decision | The direction check, then an opinion from a session that did not write it | PI |
+| Round cap, human read | Rounds are counted; work stops at 3 | PI |
+| Calibration record, resubmission table | A session that did not write them | PI before resubmission |

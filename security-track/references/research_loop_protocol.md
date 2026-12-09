@@ -124,10 +124,10 @@ names, run the ancestor, adjacent-method-family, other-domain, grey-literature a
 citing-papers queries, peruse the 3 closest papers inside the gap, and write the gap
 card v3 with the boundary (what is done, with citations; what is not, with the search
 that failed), the sub-gaps along the evidence basis, the cause, the closing experiment
-with its cost and anchors, the pre-mortem and the core/ring split; then the Advisor's gap
+with its cost and anchors, the pre-mortem and the core/ring split; then the gap
 pre-review with the 14 anchors. Outcome DEEPENED, RESHAPED
 (rewrite and search again) or FILLED (to `abandoned.md`; the problem may still yield a
-gap one level up or down, iron rule 6). The Researcher runs it, the Advisor checks the card, the PI
+gap one level up or down, iron rule 6). The card gets an independent check, and the PI
 decides. The corpus of the topic is not the literature of the gap.
 
 ## S2 — Research question generation (extending the topic)
@@ -403,8 +403,8 @@ cases, seed reproducibility, the correct model checkpoint loaded, and
 baselines tuned with the same budget as the method. An attack also runs on
 the undefended target first, as a positive control.
 
-In a multi-agent lab the Experimenter owns the ledger, the manifests
-and these tests; `lab_orchestration_protocol.md` says who checks them.
+The code is read against the method and the threat model by a session that
+did not write it before the first counted run (`gates_and_registers.md`).
 
 **S5a — Reproduce the strongest baseline first, then screen cheaply**
 (adapted from ScientistTwo §3.2, arXiv:2609.19644). S3 screening uses these
