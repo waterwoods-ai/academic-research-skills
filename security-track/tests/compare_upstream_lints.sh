@@ -26,10 +26,15 @@ actual="$(diff "$tmp/upstream.txt" "$tmp/ours.txt" | awk '/^[<>]/{print $3}' | s
 expected="$(grep -v '^#' "$here/expected_upstream_lint_diffs.txt" | awk 'NF{print $1}' | sort -u)"
 echo "upstream lints run: $(wc -l < "$tmp/ours.txt" | tr -d ' ')"
 echo "lints whose result differs from pure upstream:"; echo "${actual:-(none)}" | sed 's/^/  /'
-if [ "$actual" = "$expected" ]; then
+# An expected difference may be absent: when the baseline is not on a release tag,
+# check_changelog_covers_merges fails on both trees. Only a difference that is not
+# on the expected list fails this check.
+unexpected="$(comm -13 <(echo "$expected") <(echo "$actual") | awk 'NF')"
+absent="$(comm -23 <(echo "$expected") <(echo "$actual") | awk 'NF')"
+[ -z "$absent" ] || echo "expected differences not seen this time: $(echo $absent)"
+if [ -z "$unexpected" ]; then
   echo "upstream-lint comparison: only the expected differences"
 else
-  echo "UNEXPECTED upstream-lint differences (left = expected only, right = actual only):"
-  comm -3 <(echo "$expected") <(echo "$actual")
+  echo "UNEXPECTED upstream-lint differences:"; echo "$unexpected" | sed 's/^/  /'
   exit 1
 fi

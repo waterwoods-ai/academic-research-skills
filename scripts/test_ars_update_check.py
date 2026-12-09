@@ -830,7 +830,7 @@ def test_system_message_carries_reminder_on_startup(tmp_path):
     }
     r = run_announce('{"source":"startup"}', env)
     msg = json.loads(r.stdout)["systemMessage"]
-    assert msg.startswith("ARS update available: v3.18.0 (installed: v3.17.0).")
+    assert msg.startswith("Upstream ARS update available: v3.18.0 (installed: v3.17.0).")
     assert msg.endswith("ARS (academic-research-skills) loaded. Its slash commands start with /ars-.")
 
 

@@ -5,7 +5,7 @@ Since 2026-10-06 it is maintained as its own product (Tom's decision): the
 security track is part of the suite, any file may be edited, and upstream is
 a reference to learn from, not a source to merge.
 
-- **Last reviewed upstream commit: 6ab4b03** (ARS v3.23.0, reviewed 2026-10-06)
+- **Last reviewed upstream commit: d03c5ed** (ARS v3.24.5 plus 26 later changes on upstream `main`, reviewed 2026-12-09)
 - Upstream remote: `upstream` → https://github.com/Imbad0202/academic-research-skills.git
 - `main` stays frozen at the last merged upstream commit as a comparison
   baseline; all work is on `dev`.
@@ -34,3 +34,4 @@ file, author credits) and keep the work non-commercial.
 |---|---|---|
 | 2026-09-30 | v3.19.0 → v3.22.2 (`af2797c..333fd5e`) | Merged in full: the last merge before the 2026-10-06 policy change |
 | 2026-10-06 | v3.22.2 → v3.23.0 (`333fd5e..6ab4b03`, 16 changes) | **PORT all 16** with `git cherry-pick -x` (Tom: take them all, including the new skill). 13 pipeline, schema, ledger and registry fixes; `sr-screener` (#919) and its CSV-formula fix (#951); the v3.23.0 release notes. **ADAPT** where our files differ: skill and mode counts are 10 skills / 35 modes; `sr-screener` is registered beside our five skills; the routing core keeps both upstream's Screening boundary paragraph and our Security-first default (11 copies); the `academic-pipeline/SKILL.md` content lock is re-pinned for our routing paragraph (all other locks equal upstream's). Pre-port state: branch `backup/pre-port-3.23.0`. |
+| 2026-12-09 | v3.23.0 → v3.24.5 and 26 later changes on `main` (`6ab4b03..d03c5ed`, 134 changes) | **PORT all 134** with `git cherry-pick -x` (Tom: proceed). Two picks needed a resolution; both took upstream's lines and were adapted afterwards: the `academic-pipeline/SKILL.md` content lock (#961) and the version and skill-count lines of the two plugin manifests (v3.23.1 release). **ADAPT**: our six skills are listed in `plugin.json` `skills[]` and the `skills/` symlinks are removed, as upstream did for its five (#1035); the manifests say 11 skills; our six `SKILL.md` files carry the new routing-core block (12 copies, our Security-first default kept); the pipeline content lock is re-pinned for our routing paragraph; `compare_upstream_lints.sh` passes when an expected difference does not occur (the baseline is not on a release tag, so `check_changelog_covers_merges` fails on both trees). Pre-port state: branch `backup/pre-port-3.24.5`. |
