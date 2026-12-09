@@ -17,6 +17,9 @@
   (`research_loop_protocol.md` S4 design freeze + `research_integrity_
   protocol.md` §1 pre-registration). It cleans wording; it must never be the
   step that first sets or changes a claim's substance.
+- **After the writing and argument audit.** Structure comes before wording:
+  run this polish only when the audit's TEXT items are closed
+  (`writing_argument_audit.md`).
 - **Do NOT** run it to draft content, invent motivation, or generate claims.
   It edits prose you already stand behind.
 

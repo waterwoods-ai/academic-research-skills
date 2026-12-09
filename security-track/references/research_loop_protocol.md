@@ -544,7 +544,9 @@ vocabulary from `major_revision_playbook.md` §1.
 `ars-full` with the security conventions (threat model section, ethics,
 numeric citations, page budget), Contribution Card as the claims spine,
 Provenance Ledger through experiment-provenance intake (claim→experiment
-alignment). Then Phase-0 compliance check, reviewer simulation with the
+alignment). Then the writing and argument audit (`writing_argument_audit.md`:
+a diagnosis by a session that did not write the draft; nothing is rewritten
+by the auditor), Phase-0 compliance check, reviewer simulation with the
 target venue's vocabulary, and the multi-round submission lifecycle per
 `major_revision_playbook.md`. Venue choice + deadline from the live
 calendar; work-back schedule from the deadline.

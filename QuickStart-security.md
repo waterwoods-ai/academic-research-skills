@@ -43,6 +43,7 @@ What is the NDSS Major Revision process, and which Big-4 venues still have one?
 | **设计实验** 🚦 | `Design validation experiments for this method`(新会话独立核查方法论、审过设计后你标 FROZEN) |
 | **跑实验** | `Implement and run the experiments`(在 gpu1 上;运行前先在新会话独立核查代码;数字只进 `./ledger/`) |
 | **写论文** | `ars-full — target venue: <venue>` |
+| **写作与论证审查** | `Run the writing and argument audit (writing_argument_audit.md) on ./paper.tex …`(新会话;只诊断、不改写;写完稿之后、模拟审稿之前;HOWTO Step 13) |
 | **模拟审稿** | `ars-reviewer — target venue: <venue>, paper: ./paper.tex` |
 | **改完复审** | `ars-reviewer re-review`(零参数,读 `ars-review/`) |
 | **对照研究标准核查项目** 🚦 | `As Reviewer #2, run the research standard check (research_standard_check.md) on this project …`(HOWTO Step 3 / Step 13:Gate 1 查设计项,开写前查全部 12 项;核心项有 0 分不放行) |

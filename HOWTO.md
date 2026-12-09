@@ -45,7 +45,7 @@
 | 11 改进(最多 3 轮) | 一次一个有针对性的改动 | 方法变更溯源 | — |
 | 12 检查点(Gate 3:实验有效性) | 分析结果、找根因 | 专业意见 | 🚦 继续 / pivot / 报告 |
 | 12.5 消融 | 运行消融 | 从原始输出重算并分析 | — |
-| 13 写论文(先过 Gate 4:贡献) | `ars-full` 写 `paper.tex` | Gate 4 意见;研究标准核查(全部 12 项);逐句核对引用 | — |
+| 13 写论文(先过 Gate 4:贡献) | `ars-full` 写 `paper.tex` | Gate 4 意见;研究标准核查(全部 12 项);逐句核对引用;写作与论证审查 | — |
 | 14、16 审稿 | — | Reviewer #2 评审与复审;另一个新会话第二读 | — |
 | 15 修改 | 按清单修改,写 changelog;实验项走 Step 10–11 | 文字项在 Step 16 复审;实验项照 Step 10–11 核查 | 🚦 Phase 3 后定跑哪些、收窄哪些 |
 | 16.5 冷读 | 按冷读结果改写,不改 claim 与数字 | 没看过审稿轮的新子代理冷读 | — |
@@ -378,6 +378,12 @@ Materials: ./contribution_card.md (claims spine, current method version), ./meth
 Security-paper structure (Intro / Threat Model / Design / Implementation / Evaluation / Discussion / Related Work / Ethics Considerations), numeric citations, double-blind, within the venue page budget. Every number must trace to a ledger entry. Output ./paper.tex.
 ```
 📄 `paper.tex`。随后在新会话里逐句核对引用(SUPPORTED / PARTIALLY SUPPORTED / UNSUPPORTED),结果写进 `reviews/`。
+
+再做**写作与论证审查**(`writing_argument_audit.md`;新会话,只给它 `paper.tex` 和 `claims.md`):只诊断、不改写。它看六件事:读者能否看出论文的主张(是主张还是只有题目)、每段是否只属于这篇论文、相邻句段之间的逻辑是否成立、表述是否清楚且不超过证据、结构是否连贯、有没有改动科学内容。每条问题列出位置与原文、严重程度(Critical / Major / Minor)、修改策略和分类(TEXT / EXPERIMENT / IDEA-LEVEL),写进 `ars-review/writing-audit.md`。先改结构(论证顺序、删什么、贡献在哪里说),最后才改措辞;EXPERIMENT 和 IDEA-LEVEL 的条目先交给你决定。Critical 条目没关掉,不进 Step 14。
+
+```text
+Run the writing and argument audit (writing_argument_audit.md) on ./paper.tex, target venue <venue year>. Read the paper and ./claims.md only. Diagnose first and rewrite nothing. Work through all six parts, then list every issue with its location and original text, part, severity (Critical / Major / Minor), the problem, the revision strategy, a suggested revision only where it changes no claim, number or citation, and its class (TEXT / EXPERIMENT / IDEA-LEVEL). End with the overall assessment on the five dimensions and the counts. Be critical, not agreeable. Write the result to ./ars-review/writing-audit.md.
+```
 
 > 可选润色:草稿成形后跑一遍 **`academic-humanizer`**(security 校准见 `security_humanizing_overlay.md`)——去 AI 味、把动词强度对齐证据,**只降不升(never inflate)**,绝不动数字 / 引用 / CVE-ATT&CK id / scope hedge。这是**内容冻结后**的语言润色,不是改内容;会议论文跳过 Layer 6(NSF/NIH grant 模式)。
 

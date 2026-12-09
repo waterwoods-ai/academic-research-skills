@@ -53,6 +53,7 @@ Use the research loop's file names; macOS treats `RESEARCH_QUESTION.md` and
 | Result interpretation | Each claim challenged against its evidence in `claims.md` |
 | Related work | Every cited difference checked against the cited paper |
 | Paper text | Sentence-level citation audit: SUPPORTED / PARTIALLY SUPPORTED / UNSUPPORTED |
+| Paper argument and writing | The writing and argument audit (`writing_argument_audit.md`): every issue located, rated and classed TEXT / EXPERIMENT / IDEA-LEVEL; the auditor rewrites nothing |
 | Review simulation | A second reading of the same draft; disagreements listed |
 | Research standard check (`research_standard_check.md`) | Every row scored 2 points at an artifact; a zero in a core row is reported to the PI before anything else |
 | Reproducibility | Clean-checkout re-run of the 4-check audit |

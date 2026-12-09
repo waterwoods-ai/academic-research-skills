@@ -7,7 +7,10 @@
 ## Canonical structure (attack or defense paper)
 
 1. **Abstract** — problem, gap, approach, headline result with numbers, impact
-   (e.g., "affects N devices / M vendors", "CVE-XXXX assigned").
+   (e.g., "affects N devices / M vendors", "CVE-XXXX assigned"). It states the
+   **main claim in one sentence a reviewer could dispute**, and so does the
+   introduction; the sentence matches an entry in `claims.md`. A topic ("the
+   security of X") is not a claim.
 2. **Introduction** — motivation → limitation of prior work → insight →
    explicit contribution list (3–5 bullets, each falsifiable). End with an
    artifact-availability sentence when open-sourcing. A teaser or overview
