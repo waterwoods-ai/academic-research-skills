@@ -29,9 +29,23 @@
 | 1 | Partly addressed; needs more evidence or precision |
 | 2 | Clear, specific and supported |
 
-**A 2 needs a pointer.** The scorer writes the file and section, or the ledger id,
-that supports the row. A row with no pointer scores at most 1. A row that cannot be
-judged yet at this stage is `n/a (not yet)` and is left out of the total.
+**A 2 needs a pointer.** The scorer writes the file and section, or the ledger, run
+or round id, that supports the row. A row with no pointer scores at most 1. A row
+that cannot be judged yet at this stage is `n/a (not yet)` and is left out of the
+total.
+
+**The content is judged, not the file name.** An artifact kept under another name,
+or spread over several files, counts. The scorer says which file it treated as which
+artifact. The names in the table below are this track's defaults.
+
+**A pointer names the version it was checked against.** Evidence produced for an
+earlier claim, design or manuscript (an overlap card written before the claim
+changed, a compliance table for an older PDF) earns at most 1 until it is redone for
+the current one.
+
+**0 or 1.** A 0 means nothing in the files addresses the row, or the only support is
+the project's own statement that it is done. A 1 means the row is addressed and
+something specific is missing; the scorer names it.
 
 ## The twelve rows
 
@@ -41,16 +55,16 @@ Rows 3 to 6 are the **core rows**.
 |---|---|---|---|
 | 1 | Important security problem and clear scope | The problem, who or what is at risk, and evidence that it matters beyond the motivating example | Gap card v3 (cause, practice); `research_question.md`; the framing chain of `security_framing_protocol.md` |
 | 2 | Specific research question and falsifiable claims | The main contribution in one or two sentences; each claim has a result that would weaken or falsify it | `research_question.md`; `claims.md`; the pre-registration card (numeric success criteria) |
-| 3 | Explicit, justified threat model and assumptions **(core)** | Goal, access, capabilities, knowledge, constraints and success condition stated and justified for the deployment; knowledge levels evaluated separately where they change the claim | The 11 fields and three stress tests of `threat_model_workbench.md` |
-| 4 | Convincing novelty against the closest prior work **(core)** | The closest papers perused; what this study establishes that they could not; the difference is not a new name, dataset or combination | Gap card v3 (closest 3 perused, overlap cards); the Gate 1 record; `method_change_provenance.md` for a changed mechanism |
+| 3 | Explicit, justified threat model and assumptions **(core)** | Goal, access, capabilities, knowledge, constraints and success condition stated and justified for the deployment; knowledge levels evaluated separately where they change the claim. For a defense, the custom-fit test asks whether the threat model was shaped so that the defense works | The 11 fields and three stress tests of `threat_model_workbench.md` |
+| 4 | Convincing novelty against the closest prior work **(core)** | The closest papers perused against the current claims; what this study establishes that they could not. A difference that is only a new name, a new dataset or a combination of known parts cannot score 2; it scores 0 when the closest work was not identified or already delivers the claim | Gap card v3 (closest 3 perused, overlap cards); the Gate 1 record; `method_change_provenance.md` for a changed mechanism |
 | 5 | Sound method and appropriate baselines **(core)** | Method, assumptions, baselines, measurements and analysis fit the question; no design choice inflates the result; baselines are current and configured at their best | Contribution Card; frozen Validation Plan; `evidence_bar.md` Part B |
 | 6 | Evaluation directly tests the main claims **(core)** | Every claim in the abstract maps to an experiment run under the conditions the paper promises, with variations and failure cases | `claims.md` mapped to ledger ids; the core experiment; the pre-registration hash |
-| 7 | Realism and relevance of the experimental setting | Each result carries its evidence setting and what that setting does and does not support; real systems where the claim needs them | Ledger evidence-setting field; `evidence_bar.md` (real systems) |
+| 7 | Realism and relevance of the experimental setting | Each result carries its evidence setting and what that setting does and does not support; real systems where the claim needs them. The scorer reports the two separately (labelling, realism) and scores the weaker | Ledger evidence-setting field; `evidence_bar.md` (real systems) |
 | 8 | Results, failures and limitations reported honestly | All targets reported, not the winning subset; "not evaluated" kept apart from "evaluated and unsuccessful"; each limitation stated once | Ledger verdicts (MET / UNMET / INCONCLUSIVE / NOT RUN); `claims.md` limitations; `abandoned.md` |
 | 9 | Ethics, disclosure and possible misuse | Stakeholders, harm, consent and disclosure analysed at project start and kept current; misuse and deployment risk addressed | `AUTHORIZED_RESEARCH.md`; the disclosure record; the Ethics Considerations draft |
-| 10 | Artifacts and reproducibility | Code, data, configurations and scripts regenerate every table and figure; what cannot be shared is explained with another way to assess the claim | The pre-submission 4-check audit; the artifact package; the Open Science appendix |
+| 10 | Artifacts and reproducibility | Code, data, configurations and scripts regenerate every table and figure; what cannot be shared is explained with another way to assess the claim; the artifact link works (Phase-0 P0-2 is scored here) | The pre-submission 4-check audit; the artifact package; the Open Science appendix |
 | 11 | Paper argument and presentation are clear | A general security reviewer follows problem, contribution, assumptions and evidence without guessing | The skim test and the P1 to P7 argument of `security_paper_conventions.md`; the cold read |
-| 12 | Fit with the chosen conference | The primary contribution is security or privacy and matches the venue's scope and track; the edition's rules have been read | Phase-0 rows P0-4, P0-5 and P0-8; `big4_venue_profiles.md` |
+| 12 | Fit with the chosen conference | The primary contribution is security or privacy and matches the venue's scope and track; the edition's rules have been read. For a venue with no profile in `big4_venue_profiles.md` (every tier-2 venue), the scorer reads the edition's call and records which rules it read | Phase-0 rows P0-4, P0-5 and P0-8; `big4_venue_profiles.md` |
 
 ## When it runs
 
@@ -58,7 +72,7 @@ Rows 3 to 6 are the **core rows**.
 |---|---|---|
 | **Gate 1** (before any build) | 1, 2, 3, 4, and 5, 6, 9, 12 as designed (the closing experiment and the ethics analysis exist on paper) | No zero in a core row; a zero sends the project back to the stage that owns the row |
 | **Gate 4** (before drafting) | All twelve | No zero in a core row; no drafting until it is repaired or the PI overrides |
-| **Portfolio check** (when the PI asks) | The rows the project's stage allows | Reported in the lab's portfolio file; changes no gate |
+| **Portfolio check** (when the PI asks) | Before Gate 1: rows 1 to 4 and 9. Between Gate 1 and a draft: the Gate 1 rows. From a draft onward: all twelve | Reported in the lab's portfolio file; changes no gate |
 
 **The zero rule is binding.** A zero in novelty, threat model, method or evaluation
 means the research design needs work before the paper is polished. The gate does not

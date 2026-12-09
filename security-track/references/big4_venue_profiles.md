@@ -122,6 +122,16 @@ release before submission, not after acceptance.
 - **Page budget reality:** ~12–13 body pages means Intro + Threat Model +
   Design + Eval must be ruthlessly budgeted; appendices are read only by
   motivated reviewers and AE committees.
+- **ACM AsiaCCS 2027** (tier 2, #12; call read 2026-12-09, https://asiaccs2027.cityu.edu.mo/call-for-papers/index.html):
+  two cycles; ACM `sigconf`, 12 pages excluding the bibliography and well-marked appendices, with up to
+  10 further pages for both; double-blind, ORCIDs for all authors in HotCRP. An **Open Science** appendix
+  after the references is required in every submission (at most half a page; missing = desk rejection);
+  an **Ethical Considerations** appendix (at most half a page) when the work may raise concerns. No
+  formal artifact evaluation. **AI use**: generative and agentic tools are permitted in research and
+  writing; the call states no disclosure rule; authors answer for all results and references, and
+  hallucinated references are a desk-rejection reason. Decisions: Desk Rejection / Early Rejection /
+  Rejection / Major Revision / Shepherding / Acceptance. Other tier-2 venues have no profile here: read
+  the edition's call.
 - **Tier-2 fallbacks** (from the same ranking, systems-security track):
   IEEE EuroS&P, ACSAC, AsiaCCS, PETS (privacy-flavored), ESORICS, RAID,
   ACM WiSec (wireless/IoT), IEEE CSF (foundations/formal).
