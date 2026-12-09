@@ -320,9 +320,9 @@ for results, not for defence.
 
 **Cold read before the final review.** After the last revision round
 and before the final review, a fresh agent that has never seen
-`ars-review/` (a new Claude subagent given only the paper) reads it as a
+`ars-review/` (a new session given only the paper) reads it as a
 venue reader would and lists every passage that sounds like a reply to an
-unseen reviewer, plus repeated caveats and hedge stacks. Claude then
+unseen reviewer, plus repeated caveats and hedge stacks. The Researcher then
 rewrites each into plain paper prose, merges it into one place, or moves
 it to the response file. Claims, numbers and the one statement of each
 scope hedge do not change. The same agent runs the scope-drift check: it compares

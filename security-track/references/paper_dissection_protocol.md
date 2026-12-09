@@ -102,8 +102,8 @@ close paper.
    (or the run ledger), and the outcome, with the card's path, goes to the
    claims register or RQ card. NARROW and DROP change a direction file, so they
    need the PI's decision in `decisions.md`.
-5. **Who.** In the lab, Claude peruses (novelty verification), Codex checks
-   the card, and the PI decides NARROW or DROP. A reviewer who raised the
+5. **Who.** In the lab, the Researcher peruses (novelty verification), the Advisor
+   checks the card, and the PI decides NARROW or DROP. A reviewer who raised the
    paper does not also decide its outcome.
 6. **Stance.** What the paper leaves open is recorded as the opening our work
    extends, not as a fault in it (iron rule 6).

@@ -52,12 +52,13 @@ logistics and are consulted at submission-planning time.
 | # | Check | Applies to | Verify by |
 |---|---|---|---|
 | P0-1 | Ethics Considerations section/appendix present and substantive (names stakeholders/risks, not boilerplate) | USENIX '26 mandatory ('27 strongly encouraged); S&P '26 section ('27 camera-ready + registration field); CCS 2026 MUST when the paper raises ethical concerns ("in doubt → add it"); NDSS expected for vulnerability papers | Locate it; check substance |
-| P0-2 | Open Science / artifact statement present; artifact links anonymized and live | CCS 2026 Open Science appendix is a MUST (desk rejection); USENIX '26+ artifacts at submission, acceptance conditional on availability | Find appendix; check anonymous hosting |
+| P0-2 | Open Science / artifact statement present; artifact links anonymized and live | CCS 2026 Open Science appendix is a MUST (desk rejection); USENIX '26+ artifacts at submission, acceptance conditional on availability; USENIX '27 Open Science Appendix in every submission | Find appendix; check anonymous hosting |
 | P0-3 | Anonymization complete: own prior work in third person; no acknowledgments/grant numbers/IRB institution names; no identifying artifact URLs; no full CVE IDs (S&P); vendor-disclosure narrative does not identify the authors; PDF metadata clean | All four (strict double-blind) | The anonymization checklist in `security_paper_conventions.md` |
 | P0-4 | Topic fit: the PRIMARY contribution is security/privacy, not an AI/ML contribution wearing a security dataset | NDSS explicit (Topic Concerns sub-committee desk-rejects without reviews); others enforce informally via early-reject | State the main claim in one sentence and classify it |
 | P0-5 | Paper type allowed at the target venue | CCS 2026 does not accept SoK/survey papers | Classify the paper |
 | P0-6 | Page limit and template compliance (~12–13 body pages excluding references/appendices, venue two-column template) | All four; violations are desk rejections | Count body pages |
-| P0-7 | References resolve — no fabricated/hallucinated citations | CCS 2026 treats fabricated citations as misconduct (desk reject); fatal to credibility everywhere | Spot-check unusual refs; run the ARS citation-existence gate when available |
+| P0-7 | References resolve — no fabricated/hallucinated citations | CCS 2026 treats fabricated citations as misconduct (desk reject); USENIX '27 lists fabricated references among desk-rejection reasons; fatal to credibility everywhere | Spot-check unusual refs; run the ARS citation-existence gate when available |
+| P0-8 | AI-use disclosure present in the form the edition requires, and true to how the tools were used | S&P '27: HotCRP field at registration; NDSS '27: disclosed in the paper (Acknowledgements disclaimer, sections and tools named for larger use); CCS 2026: Acknowledgements, or a "Generative AI Usage" section for substantive content; USENIX '27: AI usage statement in the submission form | Read the edition's rule (`big4_venue_profiles.md`, row "AI use"); compare the statement with the project's record of which agents wrote what |
 
 **Output contract:** R0 reports, before any quality review:
 
@@ -65,7 +66,7 @@ logistics and are consulted at submission-planning time.
 PHASE-0 COMPLIANCE (target: <venue> <year>)
 P0-1 Ethics section ......... PASS | FAIL | N/A  — one-line evidence
 P0-2 Open science/artifacts . PASS | FAIL | N/A  — ...
-... (all seven rows)
+... (all eight rows)
 Overall: COMPLIANT | WOULD BE DESK-REJECTED AS SUBMITTED (failing rows: ...)
 ```
 
@@ -81,7 +82,8 @@ Profile: builds and breaks ICS/automotive/robotics systems; values working
 end-to-end attacks and deployable defenses.
 
 Checks: testbed fidelity (real PLC/ECU vs. simulation — simulation-only gets
-pushed); physical consequence quantified, not just protocol-level success;
+pushed); every result labelled with its evidence setting (offline data,
+simulation, hardware-in-the-loop, physical) and no conclusion drawn beyond it; physical consequence quantified, not just protocol-level success;
 attack preconditions honestly accounted (physical access? engineering
 workstation compromise?); defense overhead measured on real control loops
 (latency/jitter budgets); comparison against deployed mitigations, not
@@ -132,7 +134,8 @@ them. Attacks: assumptions that trivialize the problem ("attacker can write
 firmware but somehow can't read the key"); undefined adversary knowledge;
 scope creep between abstract claims and evaluated setting; "security
 theater" defenses that shift rather than reduce attack surface; missing
-out-of-scope declarations. Also stress-tests the ethics story: would this
+out-of-scope declarations; a condition that was never run presented as if it
+had been tested, or a failed run reported as "not evaluated". Also stress-tests the ethics story: would this
 disclosure timeline survive a PC ethics review?
 
 R4 must additionally apply the capability-sensitivity pair and the
@@ -181,7 +184,7 @@ and its closing experiment before Gate 1 (`gap_deep_dive_protocol.md` A4), so a
 narrowing is found before the experiments rather than after. Cite the paper you would
 raise and the anchor that fails; a gap whose core survives passes.
 
-Panels may additionally emit the Top-4 Readiness scorecard — but ONLY as the
-S7 pre-paper self-check (see `research_loop_protocol.md` S7). A formal venue
-simulation always uses the target venue's exact decision vocabulary
-(`major_revision_playbook.md` §1), never the 5-point scorecard.
+The research standard check (`research_standard_check.md`: twelve rows scored
+0 to 2, a zero in a core row binding) runs at Gate 1 and before drafting. It is
+a coverage check, not a verdict. A formal venue simulation always uses the
+target venue's exact decision vocabulary (`major_revision_playbook.md` §1).

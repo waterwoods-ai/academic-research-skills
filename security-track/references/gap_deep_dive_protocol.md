@@ -19,7 +19,7 @@ narrowing closes nothing by itself: it names what replaces the removed scope.
 ## Part A: Gap deep-dive (between S1 and S2)
 
 Run it for every gap the PI keeps after S1 (`gap_registry.md`, status LEAD or
-GAP). Claude runs it; Codex checks the card; the PI decides what survives.
+GAP). The Researcher runs it; the Advisor checks the card; the PI decides what survives.
 
 ### A1. Restate the gap as a topic
 
@@ -100,7 +100,7 @@ conjunction: <conditions; which survive removal>
 closing experiment: <data, unit, threat model, metric, baselines, n, cost> — anchors failed: <list or none>
 pre-mortem: <3 papers a reviewer will raise> | likely narrowings: <2>
 core: <claim that survives both narrowings> | ring: <claims that may be cut>
-pre-review: <Codex date, verdict, anchors raised>
+pre-review: <reviewer, date, verdict, anchors raised>
 status: DEEPENED | RESHAPED | FILLED | FILLED-FOR-US | DROPPED
 ```
 
@@ -119,15 +119,15 @@ DEEPENED.
   moves to the next LEAD in `gap_registry.md`. When none is left, re-run the slicing
   (`find-research-topic` steps 7–9, its replacement loop) with the filling papers added
   as anchors: what they leave untested is the next slice. At most 3 replacement rounds
-  per problem; after that Claude reports the problem as saturated at this slicing, with
+  per problem; after that the Researcher reports the problem as saturated at this slicing, with
   the papers that filled each gap, and the PI decides to shift the area or stop. No RQ
   is built while the registry holds no DEEPENED gap.
 
 ### A4. Checks and the gap pre-review
 
-- Codex checks each card: were the five queries run, do the 3 perusals support the
+- The Advisor checks each card: were the five queries run, do the 3 perusals support the
   outcome, is the boundary stated from the gap's literature rather than the topic's?
-- **Gap pre-review (before Gate 1).** Codex, as Reviewer #2, attacks the gap card and
+- **Gap pre-review (before Gate 1).** The Advisor, as Reviewer #2, attacks the gap card and
   its closing experiment with the 14 rejection anchors and the five personas, exactly
   as it would attack the finished paper: which anchor fails, which paper it would cite,
   which narrowing it would force. The verdict and the anchors raised go on the card.
@@ -181,8 +181,8 @@ Rules:
 A Gate GO is a judgement about the plan at the time it was given. It does not survive
 new evidence by default. **Every experiment result, every checkpoint (S5 pre-run
 checks, S6 rounds, Step 12, Gate 3) and every pilot re-opens the paper's direction**,
-before any local repair is discussed. Claude writes the check; Codex gives its
-opinion; the PI decides. Record it in `decisions.md` as `direction check <date>`.
+before any local repair is discussed. The Researcher writes the check; the Advisor
+gives its opinion; the PI decides. Record it in `decisions.md` as `direction check <date>`.
 
 **The literature moves during the project.** A direction check is answered against
 the literature as it is now. If the project's last look (`topic_watch.json`
@@ -220,9 +220,9 @@ turned into a small one that is easy to pass and no longer matters.
 
 | Step | Does | Checks | Decides |
 |---|---|---|---|
-| A1–A3 deep-dive, four tests | Claude | Codex (card) | PI (DEEPENED / RESHAPED / FILLED / FILLED-FOR-US / DROPPED) |
-| A4 gap pre-review | Codex (Reviewer #2, 14 anchors on the card) | Claude (records) | PI (core survives?) |
-| B1 narrowing path | Claude peruses, runs the deep-dive on the objection | Codex | PI |
-| B4 drift report | Claude, each round | Codex, in the round's review | PI at two narrowing rounds |
-| B5 cold-read drift check | fresh Claude subagent | — | PI per claim |
-| C direction check (three questions) at every result | Claude | Codex (opinion) | PI: continue / re-centre / back to S3 / back to S1.5 |
+| A1–A3 deep-dive, four tests | Researcher | Advisor (card) | PI (DEEPENED / RESHAPED / FILLED / FILLED-FOR-US / DROPPED) |
+| A4 gap pre-review | Advisor (Reviewer #2, 14 anchors on the card) | Researcher (records) | PI (core survives?) |
+| B1 narrowing path | Researcher peruses, runs the deep-dive on the objection | Advisor | PI |
+| B4 drift report | Researcher, each round | Advisor, in the round's review | PI at two narrowing rounds |
+| B5 cold-read drift check | a fresh session given only the paper | — | PI per claim |
+| C direction check (three questions) at every result | Researcher | Advisor (opinion) | PI: continue / re-centre / back to S3 / back to S1.5 |

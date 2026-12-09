@@ -124,10 +124,10 @@ names, run the ancestor, adjacent-method-family, other-domain, grey-literature a
 citing-papers queries, peruse the 3 closest papers inside the gap, and write the gap
 card v3 with the boundary (what is done, with citations; what is not, with the search
 that failed), the sub-gaps along the evidence basis, the cause, the closing experiment
-with its cost and anchors, the pre-mortem and the core/ring split; then Codex's gap
+with its cost and anchors, the pre-mortem and the core/ring split; then the Advisor's gap
 pre-review with the 14 anchors. Outcome DEEPENED, RESHAPED
 (rewrite and search again) or FILLED (to `abandoned.md`; the problem may still yield a
-gap one level up or down, iron rule 6). Claude runs it, Codex checks the card, the PI
+gap one level up or down, iron rule 6). The Researcher runs it, the Advisor checks the card, the PI
 decides. The corpus of the topic is not the literature of the gap.
 
 ## S2 — Research question generation (extending the topic)
@@ -366,10 +366,10 @@ paper's geometric-mean / capability-verdict / held-out mechanisms):
 ### Pre-registration gate (S4→S5 boundary — the artifact form of iron rule #3)
 
 After DESIGN FREEZE and before the first run, freeze a results-free
-**pre-registration card** into the ledger — the method, the Validation Plan,
-the numeric success criteria, the statistical plan (seeds/reps/tests), and the
-held-out split — with a content hash + timestamp
-(`research_integrity_protocol.md` §1). Every number S8 reports must cite that
+**pre-registration card** into the ledger — the one-page research
+specification, the method, the Validation Plan, the numeric success criteria,
+the statistical plan (seeds/reps/tests), and the held-out split — with a
+content hash + timestamp (`research_integrity_protocol.md` §1). Every number S8 reports must cite that
 hash. Moving a criterion/metric/threat-model *after* seeing results is HARKing:
 it is a documented, human-gated RE-FREEZE (never a silent edit), and a
 mechanism change additionally runs `method_change_provenance.md`.
@@ -382,8 +382,13 @@ paper's methods section must stay honest about tooling). Every run
 appends to the **Provenance Ledger** (ARS experiment-provenance
 compatible): experiment id → claim id, planned vs executed (deviations
 named), raw output location, result vs pre-registered criterion
-(MET / UNMET / INCONCLUSIVE), negative results and surprises. The ledger
-is the ONLY source S8 may cite numbers from.
+(MET / UNMET / INCONCLUSIVE), negative results and surprises, and the
+**evidence setting** of the run: offline data, simulation or emulation,
+hardware-in-the-loop, or physical system, with one line on what that
+setting lets the paper conclude and what it does not. A planned experiment
+that was not run is entered as NOT RUN with the reason, never left out, so
+the paper can tell "not evaluated" from "evaluated and unsuccessful". The
+ledger is the ONLY source S8 may cite numbers from.
 
 **Reproducibility manifest (every run).** Git commit, configuration file,
 dataset name and version, seed, model checkpoint, GPU, Python and package
@@ -398,7 +403,7 @@ cases, seed reproducibility, the correct model checkpoint loaded, and
 baselines tuned with the same budget as the method. An attack also runs on
 the undefended target first, as a positive control.
 
-In a multi-agent lab the experimenter (GLM) owns the ledger, the manifests
+In a multi-agent lab the Experimenter owns the ledger, the manifests
 and these tests; `lab_orchestration_protocol.md` says who checks them.
 
 **S5a — Reproduce the strongest baseline first, then screen cheaply**
@@ -522,25 +527,17 @@ ScientistTwo's rebuttal loop, §3.5–3.6):
 no-go judgement comes from a reviewer never used during revision — a different
 model family, reading blind (HOWTO Step 17; `research_integrity_protocol.md` §2).
 
-**Optional S7 output — Top-4 Readiness scorecard.** For a quick self-check
-at this pre-paper stage (NOT a substitute for a venue decision), the panel
-may emit:
+**S7 output — the research standard check.** Before any drafting (Gate 4), the
+reviewer scores the twelve rows of `research_standard_check.md` (0 to 2, a 2 only
+with a pointer to the artifact) and answers its ten questions. A zero in a core
+row (threat model, novelty, method, evaluation) is binding: no drafting until it
+is repaired through the triage above, or the PI overrides in `decisions.md`.
+The same check runs on the design rows at Gate 1. It replaces the earlier
+5-point readiness scorecard.
 
-```
-TOP-4 READINESS (self-check, pre-paper — not a venue verdict)
-Security significance   : ?/5      Threat model            : ?/5
-Novelty                 : ?/5      Evaluation completeness : ?/5
-Technical soundness     : ?/5      Practical relevance     : ?/5
-Writing / framing       : ?/5
-Major weaknesses: ...
-Likely reviewer objections: ...
-Missing experiments: ...
-Overall: Strong Reject / Reject / Borderline / Accept / Strong Accept
-```
-
-This scorecard is a formative instrument for S7 only. The formal venue
+The check is formative: it finds gaps and predicts nothing. The formal venue
 simulation (S8 / HOWTO Step 14) MUST use the target venue's exact decision
-vocabulary from `major_revision_playbook.md` §1 — never this 5-point scale.
+vocabulary from `major_revision_playbook.md` §1.
 
 ## S8 — Paper and submission loop
 

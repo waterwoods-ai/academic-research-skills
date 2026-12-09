@@ -22,16 +22,30 @@
    reads as a straightforward pipeline is reviewed as incremental.
 6. **Implementation** — LoC, languages, hardware/testbed inventory; enough
    detail for artifact evaluation.
-7. **Evaluation** — research questions (RQ1..RQn) mapped to experiments.
-8. **Discussion** — limitations, generalizability, countermeasures (for
+7. **Security analysis** — what the approach does and does not protect
+   against and the attack surface that remains (defense), or the conditions
+   that make the attack or finding possible and when it fails (attack,
+   measurement). It may be a subsection of Design or Evaluation when pages
+   are short, but the argument must be there.
+8. **Evaluation** — research questions (RQ1..RQn) mapped to experiments.
+9. **Discussion** — limitations, generalizability, countermeasures (for
    attacks), deployment cost (for defenses).
-9. **Related Work** — grouped thematically; positioning table if crowded field.
-10. **Ethics Considerations** — security-track writing default: always
+10. **Related Work** — grouped thematically; positioning table if crowded field.
+11. **Ethics Considerations** — security-track writing default: always
     include this section, regardless of venue-level mandate. Venue fact
     (do not misreport a CFP): USENIX '25/'26 mandatory, '27 strongly
     encouraged; S&P/CCS/NDSS expect it for ethically-fraught work. See
     `big4_venue_profiles.md` for the per-edition CFP status.
-11. **Conclusion** — short; no new claims.
+12. **Conclusion** — short; answers the research question and states what the
+    evidence supports; no new claims.
+13. **Open Science / artifact appendix** — the materials needed to evaluate
+    the core claims, how reviewers reach them, and the reason for anything
+    that cannot be shared. Required by USENIX Security '27 and CCS 2026;
+    write it for every venue (`big4_venue_profiles.md`).
+
+An **AI-use disclosure** goes where the target edition says (a form field, an
+Acknowledgements line or a named section; `big4_venue_profiles.md`, row "AI
+use"). It states what the tools were used for and is checked in Phase-0.
 
 ## Threat model section
 
@@ -82,6 +96,14 @@ security problems… we propose X") — see `security_framing_protocol.md`.
   release code.
 - End-to-end PoC beats component-level metrics. "We demonstrate the full
   attack on a real X" is worth more than any table.
+- **Evidence setting, stated per result.** Every result says whether it
+  comes from offline data, simulation or emulation, hardware-in-the-loop or a
+  physical system, and the text says what that setting lets the reader
+  conclude and what it does not. A table that mixes settings marks each row.
+- **"Not evaluated" is not "evaluated and unsuccessful".** The paper keeps
+  the two apart: a condition, target or attacker level that was never run is
+  reported as not evaluated; one that was run and failed is reported as a
+  failure, with the ledger entry behind it.
 
 ## Ethics and responsible disclosure
 

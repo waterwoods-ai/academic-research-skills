@@ -43,7 +43,7 @@ FILLED-FOR-US (`gap_deep_dive_protocol.md` test 3), whatever its novelty.
 
 ## 3. The evidence bar: exemplars and the type's defect list, set before the build
 
-At S1.5, with the gap card, Claude writes `evidence_bar.md`. It has two parts and the
+At S1.5, with the gap card, the Researcher writes `evidence_bar.md`. It has two parts and the
 closing experiment must pass both.
 
 **Part A, exemplars: how much evidence.**
@@ -70,6 +70,7 @@ why it does not apply. "Stated as a limitation" does not meet an item.
 |---|---|
 | **Every type** | The kind of claim is named: prevalence, exploitability, root cause, generality, or harm prevented. A finding or a tool is a result, not a claim. |
 | | Real systems. Simulation or emulation only with evidence of what it stands for, and never as the only target of a headline claim. |
+| | Each planned result names its evidence setting (offline data, simulation or emulation, hardware-in-the-loop, physical system) and what that setting lets the paper conclude and what it does not. |
 | | Baselines that are current, configured at their best, and include the simplest method that could work. |
 | | Repeated runs with the number of trials stated, variance or confidence intervals, and a statistical test whose assumptions hold. |
 | | Each result explained: outliers and surprising numbers investigated, a null result traced to its cause from the raw data. |
@@ -107,7 +108,7 @@ list in `evidence_bar.md`.
 **If the closing experiment cannot pass both parts,** with its cost, the PI decides
 before any build: tier-2 target by decision, or the project does not start.
 
-Gate 1 refuses a project whose `evidence_bar.md` lacks either part. Codex checks the
+Gate 1 refuses a project whose `evidence_bar.md` lacks either part. The Advisor checks the
 file at the gap pre-review: are the exemplars of the same type, and is any Part B item
 answered by a limitation instead of evidence.
 
@@ -120,10 +121,10 @@ answered by a limitation instead of evidence.
 | Writing | last ~3 weeks | draft |
 | Internal review | at most 3 rounds | submission decision |
 
-Agent effort follows the same split: Claude and GLM spend most of their hours
-collecting evidence (scanning the ecosystem, reproducing baselines, running
-experiments, preparing disclosures); Codex spends most of its hours attacking the gap
-and the closing experiment before the build.
+Agent effort follows the same split: the Researcher and the Experimenter spend most
+of their hours collecting evidence (scanning the ecosystem, reproducing baselines,
+running experiments, preparing disclosures); the Advisor spends most of its hours
+attacking the gap and the closing experiment before the build.
 
 ## 5. No headline result, no paper
 
@@ -166,8 +167,8 @@ reworded.
 
 | Item | Does | Checks | Decides |
 |---|---|---|---|
-| Active list, freezes | PI | Claude (reports stale ACTIVE projects) | PI |
-| Evidence bar: three exemplars and the type's defect list | Claude | Codex (gap pre-review) | PI at Gate 1 |
-| Headline date and its decision | Claude (direction check) | Codex (opinion) | PI |
-| Round cap, human read | Claude (counts, stops at 3) | Codex | PI |
-| Calibration record, resubmission table | Claude | Codex | PI before resubmission |
+| Active list, freezes | PI | Researcher (reports stale ACTIVE projects) | PI |
+| Evidence bar: three exemplars and the type's defect list | Researcher | Advisor (gap pre-review) | PI at Gate 1 |
+| Headline date and its decision | Researcher (direction check) | Advisor (opinion) | PI |
+| Round cap, human read | Researcher (counts, stops at 3) | Advisor | PI |
+| Calibration record, resubmission table | Researcher | Advisor | PI before resubmission |

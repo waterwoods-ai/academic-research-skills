@@ -47,7 +47,15 @@ in `threat_model_workbench.md`).
 2. The Validation Plan per claim: experiment(s) or proof obligation, metrics,
    **numeric success criteria**, baselines/comparators, ablations, the
    statistical plan (seeds, repetitions, tests), and the held-out split (§3).
-3. A content hash + timestamp of the above (a `sha256` of the frozen card
+3. The **research specification**: one page with eleven headings, each a line
+   or a pointer to the artifact that already holds it. Problem; motivation and
+   the evidence that it matters; research question; threat model; assumptions;
+   closest prior work and what it leaves open; contribution; hypotheses or
+   claims, each with the result that would weaken or falsify it; evaluation
+   plan (systems, data, testbeds, baselines, metrics, conditions); risks and
+   ethics (people, live systems, third parties, disclosure); the artifacts
+   needed to verify the results. An empty heading blocks the freeze.
+4. A content hash + timestamp of the above (a `sha256` of the frozen card
    text is enough — this is a ledger convention, not a tool).
 
 **The rule:** every number S8 reports must cite the frozen card's hash. If,

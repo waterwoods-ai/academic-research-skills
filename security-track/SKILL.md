@@ -2,8 +2,8 @@
 name: security-track
 description: "Security-conference overlay for the ARS suite: Big-4 venue profiles (IEEE S&P, NDSS, ACM CCS, USENIX Security) + tier-2 fallbacks, systems-security writing conventions (threat model, ethics, artifact evaluation), security reviewer personas for CPS/IoT/AI-security papers, the 22-conference CIF ranking, and a live deadline calendar fetched from sec-deadlines.github.io. Use WITH the other ARS skills whenever a paper task targets a security venue: venue selection, submission planning, deadline questions, outlining, drafting, reviewing, or revising a security paper. Triggers: security paper, security conference, Big 4, S&P, Oakland, NDSS, CCS, USENIX Security, threat model, CVE, MITRE ATT&CK, ATT&CK technique mapping, responsible disclosure, artifact evaluation, CPS security, ICS security, IoT security, firmware, AI security, adversarial ML, research gap, extend topic, topic viability, go/no-go, propose method, novelty assessment, contribution, experiment design, falsification, run experiments, improve method, method substitution, rename check, prior art check, taxonomy, define categories, security framing, dissect this paper, peruse this paper, peruse paper, introduction structure, subfield reviewer bar, retrospective, lessons learned, knowledge index, mentor me, guide me step by step, be my research mentor, pre-registration, pre-register, research integrity, cherry-picking, seed hacking, HARKing, data leakage, eval-set overfitting, reproducibility check, humanize, humanizer, polish prose, language polish, de-slop, remove AI tells, AI slop, clarity pass, find research topic, scout topic, research gap mapping, Elicit, Litmaps, verify research topic, topic verification, stress-test my topic, novelty check, build on this paper, multi-agent lab, research team roles, orchestrator, Reviewer #2, claims register, reject reasons, agent refused, authorized research scope."
 metadata:
-  version: "0.8.5"
-  last_updated: "2026-11-22"
+  version: "0.9.0"
+  last_updated: "2026-12-09"
   status: active
   data_access_level: raw
   task_type: open-ended
@@ -97,6 +97,7 @@ Read the relevant reference BEFORE the corresponding task:
 | A gap found in the corpus, before any RQ is built on it; a reviewer's prior-work objection before any claim narrows; scope drift over review rounds | `references/gap_deep_dive_protocol.md` |
 | A running project: what was published since the last look, whether another group has published the same idea, the 30-day and pre-gate re-check | the `update-research-topic` skill; `references/topic_scouting_overlay.md` |
 | Which projects are active, which paper types the lab takes on, the evidence bar, the headline-result gate, review-round limits, a real review coming back, a resubmission | `references/big4_operating_model.md` |
+| Verifying a project against standard practice: the twelve-row research standard check (scored 0 to 2, a zero in threat model, novelty, method or evaluation is binding), at Gate 1, before drafting, or as a portfolio check | `references/research_standard_check.md` |
 | Making or revising any paper figure (plot or diagram): pick the scenario, then build on the venue-sized templates in `templates/figures/` | `references/figure_template_map.md` |
 | Connecting the work to CVE / MITRE ATT&CK (mapping, technique ids) | `references/cve_attack_mapping.md` |
 | Changing / improving / substituting a method, esp. to rescue a failing experiment (anti-rename) | `references/method_change_provenance.md` |
@@ -108,7 +109,7 @@ Read the relevant reference BEFORE the corresponding task:
 | SoK or other systematic-literature paper: screening records against fixed eligibility criteria (two blinded AI reviewers + adjudicator, PRISMA 2020 counts, kappa) — write the criteria in security terms (threat model, attacker capability, evaluation setting), not a clinical protocol | the `sr-screener` skill (after `ars-lit-review` has built the record set) |
 | Finding / scouting a research topic, gap mapping with Elicit + Litmaps, building on one baseline paper (which front-end at which stage, and what its verdict counts for) | `references/topic_scouting_overlay.md` |
 | Verifying a chosen topic before method work (12 questions, go / revise / stop) | `references/topic_verification_gate.md` |
-| Running the project as a multi-agent lab: roles (Codex advisor and Reviewer #2, Claude researcher and coordinator, GLM researcher and experimenter), who writes which file, the independent-check matrix, gates 1–4, claims and reject-reasons registers, refusal routing, authorization scope | `references/lab_orchestration_protocol.md` |
+| Running the project as a multi-agent lab: roles by function (Advisor and Reviewer #2, Researcher and coordinator, Experimenter; assigned per project, never by the skill), who writes which file, the independent-check matrix, gates 1–4, claims and reject-reasons registers, refusal routing, authorization scope | `references/lab_orchestration_protocol.md` |
 | Research loop: gap → RQ → method proposal/evaluation (novelty & contribution) → experiment design/run → bounded improvement → paper | `references/research_loop_protocol.md` |
 | Pre-registering an experiment / evaluation integrity / research-integrity self-audit (freeze success criteria before running, no cherry-picking, anti-HARKing, claim-vs-artifact) — load at S4/S5, S7/S8, S8.5 | `references/research_integrity_protocol.md` |
 | Step-by-step Socratic mentor (idea→submission, one step per turn, stateful) — NOT ars-plan's whole-plan-at-once | `references/security_mentor_protocol.md` |
@@ -279,8 +280,8 @@ local review + tooling Python.)
 
 | Item | Content |
 |------|---------|
-| Skill Version | 0.8.5 |
-| Last Updated | 2026-11-22 |
+| Skill Version | 0.9.0 |
+| Last Updated | 2026-12-09 |
 | Maintainer | Tom |
 | Dependent Skills | academic-paper, academic-paper-reviewer, academic-pipeline, deep-research |
 | Role | Security-conference overlay: venues and deadlines, threat model, research loop S0–S8, integrity, reviewer personas, lab orchestration |

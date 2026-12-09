@@ -7,6 +7,9 @@
 > https://sec-deadlines.github.io into `deadlines_current.md` by
 > `fetch_deadlines.py` (refresh when its Fetched stamp is >7 days old). Page limits shift year to year;
 > verify against the current CFP. Structural facts below are stable as of early 2026.
+> The "AI use" rows, the S&P page limit and the USENIX Open Science row were read from
+> the calls on 2026-12-09 (S&P 2027, NDSS 2027, USENIX Security '27, CCS 2026; the
+> CCS 2027 call was not yet published).
 
 ## Venue ranking context
 
@@ -23,11 +26,12 @@ USENIX Security 2.15 (#6). Acceptance rates 14.6%–19.1% (2016–2025 average).
 |---|---|
 | Organizer / when | IEEE Computer Society TC-SP; May, San Francisco |
 | Submission model | Multiple cycles per year — live dates: `deadlines_current.md` |
-| Format | IEEE two-column (IEEEtran conference), ~13 pages **excluding** references and appendices |
+| Format | IEEE two-column (IEEEtran conference), ~13 pages **excluding** references and appendices ('27: up to 13 pages of text plus up to 5 pages of references and appendices, 18 in total) |
 | Anonymity | Fully double-blind; anonymize artifacts and cite own prior work in third person |
 | Decisions | **Accept / Reject only** (all revision decisions abolished in 2024); early-reject round; every accepted paper gets a public <500-word meta-review + optional author response, with a shepherd striking concerns the camera-ready fixes |
 | Ethics | Research Ethics Committee reviews flagged papers; ethics alone can reject; vendor disclosure required no later than the rebuttal deadline |
-| Artifact evaluation | Yes — post-acceptance, badge system (Available / Functional / Reproduced) |
+| Artifact evaluation | Yes — post-acceptance, badge system (Available / Functional / Reproduced); '27: an anonymized artifact repository is strongly encouraged at submission and must not change after the deadline |
+| AI use ('27) | Permitted, also for preparing the paper. Authors complete the "Generative AI usage considerations" field in HotCRP when registering the paper; an AI cannot be listed as an author; authors stay responsible for the literature review and citations. Follows the IEEE policy; non-compliance is grounds for desk rejection |
 | Citation style | IEEE numeric `[1]` |
 | Submission logistics | Abstract registration ~1 week before deadline freezes title/abstract/authors (ORCIDs required, missing = desk-reject); 6 papers/author/cycle ('27: enforced at registration); '27: papers under submission elsewhere at registration time cannot register |
 
@@ -48,6 +52,7 @@ expected to evaluate against **adaptive adversaries**, not just static baselines
 | Decisions | Accept / Minor Revision / Major Revision / Reject — **the only Big-4 venue retaining a true Major Revision** (criteria-bound task list, same-cycle ~4–5-week resubmission, at most one per edition) |
 | Ethics | Ethics statement expected; measurement and vulnerability studies scrutinized |
 | Artifact evaluation | Yes — badge system |
+| AI use ('27) | Permitted for paper preparation, and it must be disclosed in the submission; minor editing needs no disclosure. Small amounts: a footnote or citation in the section plus a general disclaimer in the Acknowledgements. Larger sections: name the sections, the tools and their versions. Authors are responsible for all AI-generated material |
 | Citation style | IEEE-style numeric |
 | Submission logistics | 6 submissions/author/cycle (12/year); no new authors after the submission deadline; all deadlines AoE |
 
@@ -68,6 +73,7 @@ network/system angle should be foregrounded.
 | Decisions | Accept / Minor revision / Reject (**no Major Revision category**; "Administrative Reject" = desk rejection); topic-track reviewing (submit to a named track); Minor revision resolves in the same cycle via a "separate note" mapping revisions to reviewer comments |
 | Ethics | Ethics + responsible-disclosure paragraph expected for offensive results |
 | Artifact evaluation | Yes — ACM badge system (Artifacts Available / Evaluated / Results Reproduced) |
+| AI use (2026) | Permitted; every use must be disclosed. Minor editing: in the Acknowledgements. Substantive AI-generated content: a dedicated "Generative AI Usage" section. AI tools cannot be authors (ACM Policy on Authorship). Hallucinated citations may be desk rejected and are treated as misconduct |
 | Citation style | ACM numeric |
 | Submission logistics | Registration 1 week early freezes title/abstract/track + ~200-word track justification; 7 papers/author/cycle; ORCIDs + submission-terms acknowledgment in HotCRP by the deadline; withdrawal prohibited until final decision (2026) |
 
@@ -86,7 +92,8 @@ Track choice matters: the same paper can meet very different reviewer pools.
 | Anonymity | Double-blind |
 | Decisions | Accepted / Accepted on Shepherd Approval / Rejected — **major revisions eliminated in '26**; at most a ~two-week shepherding window (100% of shepherd-approval papers accepted in '25) |
 | Ethics | Ethics Considerations appendix: mandatory in '25/'26, **strongly encouraged (no longer mandatory) in '27**; all reviewers evaluate ethics, and expansions can be demanded during the author-response phase |
-| Open science | **Mandatory Open Science policy** (since '25): artifacts/data expected to be shared or exemption justified; compliance checked |
+| Open science | **Mandatory Open Science policy** (since '25): artifacts/data expected to be shared or exemption justified; compliance checked. '27: every submission includes an Open Science Appendix, which explains any omitted artifact |
+| AI use ('27) | Permitted. Every submission carries an AI usage statement in the HotCRP submission form, describing how AI tools were used, if at all; a statement that misrepresents the use violates the policy. Fabricated references are on the desk-rejection list |
 | Artifact evaluation | Since '26, anonymized artifacts must be available **at submission** and are used during review; acceptance is conditional on continued availability; functionality/reproducibility badging stays opt-in post-acceptance |
 | Citation style | Numeric |
 | Submission logistics | Registration 1 week early freezes the author list; 7 papers/author/cycle; every author individually attests to submission terms in HotCRP; '27: submission artifacts due 3 days after the paper deadline |
