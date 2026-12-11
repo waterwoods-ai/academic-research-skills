@@ -3,8 +3,8 @@ name: verify-research-topic
 description: Use when the user asks to verify, stress-test, sanity-check or review a security research topic, paper idea or study design before committing to it, including requests to answer a fixed list of research questions about a topic or to cross-check a topic with ChatGPT.
 argument-hint: "<topic, or a path to a report/design file> [more topics]"
 metadata:
-  version: "1.3.0"
-  last_updated: "2026-11-21"
+  version: "1.4.0"
+  last_updated: "2026-12-11"
   status: active
   data_access_level: raw
   task_type: open-ended
@@ -116,8 +116,8 @@ Write `verification.md` in the format below, then give the user the verdict and 
 
 | Item | Content |
 |------|---------|
-| Skill Version | 1.3.0 |
-| Last Updated | 2026-11-21 |
+| Skill Version | 1.4.0 |
+| Last Updated | 2026-12-11 |
 | Maintainer | Tom |
 | Dependent Skills | security-track (topic verification gate) |
 | Role | Twelve-question topic check with a blind second opinion |

@@ -3,8 +3,8 @@ name: find-research-topic
 description: Find a novel, feasible academic research topic by driving Elicit (semantic search + gap extraction) in a real Chrome window and Litmaps (citation-network exploration) through its MCP server, with optional Zotero seeding and saving through their Zotero integrations. It starts from the most-cited papers, perused, and the papers that argue against them, maps the disputed points and the common ground, and slices the topic or method into gaps (new data for an old conclusion, method transfer, new parameters or unit of analysis). Use when the user asks to find/scout/choose a research topic, research gap, or thesis/paper direction with Elicit and/or Litmaps. It is the breadth pass of the literature stage (HOWTO Step 1a); besides the report it writes kept papers to literature.md and candidate gaps to gap_registry.md, so the systematic review (Step 1b) continues from them instead of searching again.
 argument-hint: "<broad research area> [constraints]"
 metadata:
-  version: "1.5.1"
-  last_updated: "2026-11-21"
+  version: "1.6.0"
+  last_updated: "2026-12-11"
   status: active
   data_access_level: raw
   task_type: open-ended
@@ -193,7 +193,8 @@ Each slice that survives becomes a draft candidate. It names its move (1, 2 or 3
   - (c) an emerging cluster (step 3.6's recent, fast-cited papers) that has not yet been applied to the user's population or method;
   - (d) a stale foundation;
   - (e) a `disputed` or `qualified` row of the debate map (step 6) that the candidate can settle or bound.
-- **Output:** draft 3–7 candidates. Phrase each as a research question and tag it with its move, its signals and its evidence papers.
+- **Usage evidence (required, separate from the signals):** the candidate names the deployed system, component or configuration it studies, and at least one source shows that usage in practice or in a documented incident: documentation of a shipped product feature, a standard, a deployment study, a CVE or advisory, or an incident report (the bar of `verify-research-topic` Q2). The project's own testbed or design is not evidence; vendor demos and market forecasts alone are weak. Find it with keyword web searches of vendor documentation, standards and advisories, and log each query in the ledger. A candidate without it stays in the ledger as `usage-unverified` and is not recommended.
+- **Output:** draft 3–7 candidates. Phrase each as a research question and tag it with its move, its signals, its usage evidence and its evidence papers.
 
 ### 9. Novelty check (every candidate)
 1. **Elicit.** Run the candidate as a Find Papers query with `+year:>{current_year-3}`. If papers seem to answer it directly, the candidate is only **saturated-pending**: peruse the closest 1–3 of them (the overlap perusal (`security-track/references/paper_dissection_protocol.md` § Overlap perusal)) and let the overlap card decide. A paper that mentions the idea, or treats it without the depth the candidate rests on, keeps the candidate (KEEP or SHARPEN); only comparable delivery narrows or drops it.
@@ -216,6 +217,7 @@ Score the surviving candidates with the rubric below. Write `$RUN/report.md` con
 - for each topic:
   - a rationale paragraph;
   - 3–6 evidence papers (title, year, DOI, and which tool they came from);
+  - the usage evidence: the deployed system, component or configuration it studies, and the sources that show it in practice;
   - the closest existing work and how this topic differs from it;
   - a feasible first study design, using only resources the user confirmed. Check the proposed dataset's actual format (raw signals vs extracted features, labels, size) before building the design on it;
   - the main risk;
@@ -252,8 +254,8 @@ Drop any candidate that scores 1 on Novelty or Feasibility.
 
 | Item | Content |
 |------|---------|
-| Skill Version | 1.5.1 |
-| Last Updated | 2026-11-21 |
+| Skill Version | 1.6.0 |
+| Last Updated | 2026-12-11 |
 | Maintainer | Tom |
 | Dependent Skills | security-track (topic scouting overlay), academic-paper lit-review (stage 1b) |
 | Role | Topic scouting with Elicit and Litmaps; literature stage 1a |
