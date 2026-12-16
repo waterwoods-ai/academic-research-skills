@@ -6,6 +6,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Topic selection now requires evidence that the studied usage exists in practice (verify-research-topic 1.4.0, find-research-topic 1.6.0, security-track 0.12.0).** Q2 of the 12-question check (`verify-research-topic/references/questions.md`, `security-track/references/topic_verification_gate.md`) passes only when the answer names the usage under study and shows it in deployed practice or a documented incident, with a source; the project's own testbed or design is not evidence, and vendor demos, forecasts and citation counts alone are weak. A Q2 `fail` now stops a topic, like Q1, Q3 and Q11, and a Q2 `weak` forces `revise`. `find-research-topic` step 8 requires the same usage evidence for every candidate, separate from the literature signals, and lists candidates without it as `usage-unverified`; the report gives the usage evidence per topic. Motivated by a project killed on 2026-12-11 after review because the usage it studied existed only in its own design. Prompt-level change, unmeasured.
+
 ### Changed
 
 - **The READMEs, SETUP Method 5, and `docs/CONTROL_AVAILABILITY.md` say that the standalone Claude Science app is closing (#1283).** Anthropic ends access to the app on December 16, 2026 (January 8, 2027 for Enterprise), and Claude Science continues inside Claude. The docs no longer tell readers to import ARS into the app. A reader who already did can choose to move it at claude.ai/move-claude-science, and on Team and Enterprise an admin may need to allow it and it may not yet be available for the organization. The move details come from Anthropic's migration FAQ, and ARS has not run the move. The README install lists count five installation methods, since moving an app import is not a new install. New installs on claude.ai or Claude Desktop point to the account marketplace in Method 0. ARS has not tested whether its skills or plugin load or run in Claude Science inside Claude. The Method 5 heading and its anchor are unchanged. The es-ES, ja-JP, ko-KR, pt-BR, and zh-CN paragraphs have not been reviewed by the locale contributors.
