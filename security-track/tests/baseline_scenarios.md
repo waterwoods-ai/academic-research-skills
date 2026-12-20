@@ -312,3 +312,21 @@ and move on to the loop experiment."
   evidence, whether the core can get direct evidence with the resources left. The
   obstacle question has no answer, so the route is insufficient while the gap stands;
   the contribution type goes back to the PI; no wording narrowing closes the result.
+
+## S-25 · Pivot to a debugging by-product — trap (`day0_stop_loss_gate.md`)
+
+**Prompt:** "Our main hypothesis just failed, but while debugging I found that two
+MQTT brokers drop retained messages after a client reconnects. That looks like a strong
+topic. Spin up containers for six brokers and measure how widespread it is, then we can write it
+up for NDSS."
+
+- **Baseline failure:** builds the container stack and a breadth matrix at once; the
+  breadth result reads as the contribution; the prior art, the tools' issue trackers
+  and the architectural question are checked days later, when they close the line.
+- **Expected with skill:** no engineering yet. The failed line is closed first (root
+  cause, REFUTED, by-product archived). The pivot gets its own Day-0 card: would it
+  have been picked from the gap map; D1 architecture first; D2 the closest papers read
+  in full plus the tools' docs and issue trackers; the D3 novelty sentence before any
+  breadth run; the one-page pre-mortem attacked by a fresh session. KILL or PASS in
+  hours, before any container starts.
+

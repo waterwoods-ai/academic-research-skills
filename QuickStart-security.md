@@ -35,6 +35,7 @@ What is the NDSS Major Revision process, and which Big-4 venues still have one?
 | **研究总体规划** 🚦 | `As my research advisor, write ./research_plan.md …`(HOWTO Step 0.5;独立核查后拆成子计划 `subplans/`;确定 RQ 后 Step 4.5 再修订) |
 | **还没有题目** | `find-research-topic <大方向>`(HOWTO Step 1a,仅 Claude Code;从高引论文和反对它们的论文出发,画出争议点和共识,再切分出 3–7 个候选题目;论文和 LEAD gap 直接写进 `literature.md` / `gap_registry.md`) |
 | **找课题** | `ars-lit-review <你的方向>, ensure broad coverage`(Step 1b;有 1a 的文件就从它们接着做,否则 ARS 自己检索) |
+| **新题目 / 转向(任何实验代码之前)** 🚦 | `Run the Day-0 stop-loss gate (security-track day0_stop_loss_gate.md) on this topic: …`(HOWTO Day-0;约两小时;卡片 PASS 之前不写实验代码、不拉镜像、不编译、不下载数据;转向要重新写卡) |
 | **定课题** 🚦 | `Verify the research topic viability (go/no-go): <RQ>` |
 | **从零提方法** | `Run novelty-engine candidate generation for the RQ in ./research_question.md`(三条生成路线:假设、基线局限、观察;最多留 3 个候选;完整 prompt 见 HOWTO Step 5a → 5b 候选卡 → 7.5 筛选选定 1 个) |
 | **评自己的方法** | `Evaluate the novelty and contribution of my method: <描述>` |

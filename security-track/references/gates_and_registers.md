@@ -1,6 +1,6 @@
 # Gates and Registers (Custom — Security Track)
 
-> The four gates a project passes, the two registers that track its claims and
+> The Day-0 gate and the four gates a project passes, the two registers that track its claims and
 > the objections to them, and the rules that keep a check independent. Run it
 > WITH `research_loop_protocol.md`: that file says what each stage must
 > produce; this one says what must hold before the project moves on.
@@ -41,6 +41,7 @@ Use the research loop's file names; macOS treats `RESEARCH_QUESTION.md` and
 
 | Item | The check must contain |
 |---|---|
+| Day-0 card | A fresh session given only the card and the sources it names tries to kill the topic with a retrieved source or an architectural argument (`day0_stop_loss_gate.md` D5) |
 | Research plan | Feasibility against the resources and compute budget; a testable success criterion per phase; then PI approval |
 | Literature search | A missing-paper attack with retrieved citations |
 | Novelty of ideas and candidates | An attempt to invalidate it with a retrieved paper; no citation, no objection. The objection changes the claim only after the overlap perusal shows the paper delivers it |
@@ -104,6 +105,13 @@ No stage advances because an agent says it is done. The scientific review of
 a plan comes before any GPU time, so a flawed plan is caught before it costs
 compute.
 
+- **Day-0 gate — before any engineering, for every new topic and every pivot:**
+  the five checks of `day0_stop_loss_gate.md` (architecture first; primary
+  sources read in full to kill the topic first; a novelty sentence before any
+  phenomenon or breadth gate; no artifact-chasing pivot; a one-page pre-mortem
+  attacked by a fresh session). Until the card says PASS, no experiment script,
+  container, build, dataset download or GPU job. Only the PI overrides a KILL,
+  in `decisions.md`.
 - **Gate 1 — novelty, before implementation:** more than 30 directly relevant
   papers checked; the closest 5 identified; the difference from each
   documented; an independent review unable to invalidate the novelty with a

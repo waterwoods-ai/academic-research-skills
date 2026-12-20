@@ -82,7 +82,8 @@ answerable before any build:
 A short feasibility probe (one or two days: is the data obtainable, does the baseline
 run, what is the rough effect size) is part of test 3 when the answer is uncertain.
 "Precomputable cheaply, computed late" was the post-mortem of eight failed attempts in
-one project; the probe makes it computed early.
+one project; the probe makes it computed early. The probe is engineering, so it runs
+only after the topic's Day-0 card has passed (`day0_stop_loss_gate.md`).
 
 ### A3. Gap card v3
 

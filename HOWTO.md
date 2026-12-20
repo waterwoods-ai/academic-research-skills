@@ -13,12 +13,13 @@
 
 ---
 
-## 四条纪律
+## 五条纪律
 
 - **新颖性只认检索到的文献**:凭记忆说"没人做过"只算线索;核查和审稿的每条意见都注明依据的文件和章节,新颖性意见还要附检索到的论文,没有出处的意见不算。
 - **方向文件只按你的决定改**:`research_plan.md`、`research_question.md`、`contribution_card.md`、`claims.md` 只在你的原话(日期、取代了什么)记进 `decisions.md` 之后才改。
 - **一切用文件交接**:每一步读文件、写文件,零对话依赖;独立核查的会话只拿到文件,不改被审的文件,结论写进 `verification/` 或 `reviews/`。
 - **被拒绝的请求不原样重发**:模型拒绝某个任务时,不要把同一请求原样转给另一个模型,也不要换个说法绕过去;潜在敏感的执行(如对目标的攻击执行)、或超出 `AUTHORIZED_RESEARCH.md`(模板在 `security-track/templates/`)的部分 → 停下,交你决定,拒绝和你的决定记进 `decisions.md`。
+- **先杀题,再动手(Day-0 止损门控)**:每个新题目、每次转向(包括把调试中偶然发现的问题当作新题目),在写第一行实验脚本、拉第一个镜像、编译、下载数据集或跑 GPU 作业之前,先过 `day0_stop_loss_gate.md` 的五项检查:架构上是否可解、精读一手原文先找否决证据、先写一句话新颖性增量再谈现象和广度、禁止顺手抓 bug 式转向、一页预验尸并由新会话敌对核查。约两小时;卡片 PASS 之前一律不动工程,KILL 只有你能推翻。
 
 完整规则(Gate 1–4、claims 登记、拒稿理由登记、独立核查规则、授权范围):`security-track/references/gates_and_registers.md`。
 
@@ -28,6 +29,7 @@
 |---|---|---|---|
 | 0.5 总体研究计划(开题) | 写 `research_plan.md`;核查后把阶段 A 拆成子计划 `subplans/` | 可行性、每个阶段的成功标准 | 🚦 批准计划 |
 | 1a 选题侦察(只在没有题目时) | `find-research-topic`(只能在 Claude Code 跑) | 在 1b 中核查 | 🚦 选一个候选题目 |
+| Day-0 止损门控(每个新题目、每次转向;任何实验代码之前) | 写 `day0_card.md`:D1 架构可解性、D2 精读 3–5 篇最接近的一手原文和目标软件的文档与 issue、D3 一句话新颖性增量、D4 转向先冷启动、D5 一页预验尸 | 新会话只拿卡片和它列的原文,扮最苛刻的审稿人试图否决 | 🚦 PASS / KILL |
 | 1b 系统综述 + gap 登记(接着 1a 的文件做) | `ars-lit-review` | 补漏文献,带检索证据 | — |
 | 1.5 Gap deep-dive: the gap as its own topic | `find-research-topic <gap statement>`, gap card v3 | Reviewer #2 pre-review; each card checked | 🚦 DEEPENED / RESHAPED / FILLED |
 | 2 想法:RQ 卡片 + 威胁模型草图 | 写 `rq_cards.md` | 在 Step 3 中核查 | — |
@@ -149,6 +151,19 @@ Check ./research_plan.md as the item "Research plan" of the independent-check ta
 find-research-topic <broad area>. Start from the most-cited papers: peruse them, find the papers that argue against them, and map the disputed points and the common ground in debate_map.md; slice the topic or method into gaps (new data for an old conclusion, a method transfer from another area, new parameters or unit of analysis). Besides the report, write the stage files: save every kept paper to ./literature.md and save every candidate's gap to ./gap_registry.md as a LEAD entry (its move, signals, evidence papers, the queries and dates that found it).
 ```
 📄 `runs/<日期>-<slug>/report.md`(3–7 个排序的候选题目)、`literature.md`、`gap_registry.md`(LEAD 条目)。🚦 你选一个候选,1b 在它上面做深。
+
+**Day-0 止损门控(每个新题目、每次转向;1a 选定候选之后、1b 之前)** 🚦
+
+写第一行实验脚本、拉第一个镜像、编译源码、下载数据集或跑 GPU 作业之前,题目先过 `day0_stop_loss_gate.md` 的五项检查,约两小时。项目中途转向(包括把调试中偶然发现的工程缺陷当作新题目)要重新写一张卡,之前的 PASS 不沿用。
+
+```text
+Run the Day-0 stop-loss gate (security-track day0_stop_loss_gate.md) on this topic: <one paragraph: the topic or pivot, and where it came from>. No experiment script, container, build, download or GPU job until the card says PASS. D1: write the architecture (where the defender or monitor sits, what it observes and enforces, what the attacker controls) and name any known impossibility, inherent trade-off or accepted architectural answer, with its primary source. D2: read in full, at the relevant sections and figures, the 3-5 closest works (at least one classic found with no year filter, and the closest of the last two years), plus the target software's documentation, issue tracker and advisories; try to kill the novelty, and record what each source delivers with its overlap verdict. D3: write the one-sentence mechanism or method increment over those works; "widespread" or "N of M products fail" is not one. D4, for a pivot: the closed line's root cause, where its by-products are archived, and whether we would have picked this topic from the gap map. Then the core claim, the threat model and the likely kill shot. Append the card to ./day0_card.md with the verdict PASS or KILL and the time spent.
+```
+敌对核查(D5;新会话,只看文件,尽量换模型家族):
+```text
+As the harshest Big-4 reviewer, try to kill the topic in the latest section of ./day0_card.md. Read only the card and the sources it names, and use the 14 rejection anchors in security_reviewer_personas.md. Kill it with a retrieved source that delivers the core, an architectural argument the card missed, or by showing that the novelty sentence is documented product behaviour or a combination of known mechanisms. Write your verdict, the anchors raised and any killing source into the card's D5 line.
+```
+📄 `day0_card.md`(每个题目一节:架构、D1–D5、核心主张、威胁模型、最可能的否决理由、结论与耗时)。🚦 PASS 才进 1b;KILL 进 `abandoned.md`,写明否决来源,再从 gap 图冷启动重新选题。只有你能推翻 KILL,并在 `decisions.md` 里用你的原话写明接受的风险。为什么:2026 年 12 月一个项目连续四次转向、做了五天实验,每条线最后都被本可在头两个小时完成的检查否决。
 
 **1b 系统综述 + gap 登记(所有工具)**
 

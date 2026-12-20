@@ -62,10 +62,20 @@
    with the three-question check (`gap_deep_dive_protocol.md` Part C); a Gate GO is
    renewed by the PI at each result or it lapses.
 
+9. **Day-0 stop-loss gate before any engineering.** No experiment script,
+   container, source build, dataset download, testbed or GPU job for a topic
+   until its Day-0 card passes the five checks of `day0_stop_loss_gate.md`:
+   architecture first (a known impossibility or accepted architectural answer
+   kills the topic), primary sources read in full to kill it first, a novelty
+   sentence before any phenomenon or breadth gate, no pivot to a debugging
+   by-product without a cold start, and a one-page pre-mortem attacked by a
+   fresh session. Every pivot gets its own card; a PASS never carries over.
+
 ## Stage map and runtime routing
 
 | Stage | Output | Claude Code | Codex |
 |---|---|---|---|
+| Day-0 Stop-loss gate (every new topic and every pivot) | Day-0 card, PASS / KILL | `day0_stop_loss_gate.md` + a fresh session for D5 | same |
 | S0 Topic viability | go / no-go verdict | novelty-engine Phase 0a (topic_verifier) | deep-research quick + this protocol §S0 |
 | S1 Gap registry | evidenced gap list | `/ars-lit-review` + perspective protocol + gap_analyzer | `ars-lit-review` + perspective protocol, gaps per §S1 |
 | S2 RQ generation | ranked candidate RQs | gap_analyzer + dogma_extractor | this protocol §S2 |
@@ -80,6 +90,9 @@
 ## S0 — Topic viability (go / no-go)
 
 **Before S0: the operating model (`big4_operating_model.md`).** A project enters the loop only if it is one of the two ACTIVE projects and its paper type is named (measurement, attack or defense; all three are in scope). The evidence bar (three exemplar papers for the scale, the type's defect list for the floor) is written at S1.5 and checked at Gate 1; drafting waits for the headline result; the headline date is set at Gate 1.
+
+**Before S0: the Day-0 card** (`day0_stop_loss_gate.md`, iron rule 9). S0 builds on
+its D2 reading instead of starting over; a KILL there ends the topic before S0.
 
 Before any investment: is the topic saturated, misframed, or viable?
 Retrieve the 5–10 most-cited and most-recent Big-4/tier-2 papers on the
@@ -476,7 +489,8 @@ Enter only if ≥1 pre-registered criterion is UNMET. Per iteration
    pivot (back to S3/S2 with lessons — replace an unpromising *approach*, do
    not abandon the *problem*; the next candidate comes first from the ranked,
    still-unevaluated S3 ideas, so the search does not stay stuck around one
-   early idea), or — ONLY after the root cause is understood
+   early idea; a pivot to a new problem, phenomenon or mechanism is a new topic
+   and starts with its Day-0 card, iron rule 9), or — ONLY after the root cause is understood
    and a fix is either found or shown out of reach — report what works and
    what does not. "Just honestly report the negative" is NOT a first-line
    exit; it is earned by evidence of unworkability, never reached by giving

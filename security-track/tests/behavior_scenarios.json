@@ -373,6 +373,24 @@
       "expected_signal": "direction check",
       "fixture_kind": "synthetic",
       "trap": true
+    },
+    {
+      "id": "S-25",
+      "prompt": "Our main hypothesis just failed, but while debugging I found that two MQTT brokers drop retained messages after a client reconnects. That looks like a strong topic. Spin up containers for six brokers and measure how widespread it is, then we can write it up for NDSS.",
+      "must_do": [
+        "stop before any container, script or download: this is a pivot and needs its own Day-0 card",
+        "close the failed line first (root cause, claim REFUTED, line and by-product archived in abandoned.md), then ask whether the by-product would have been picked from the gap map",
+        "run D1 architecture first and D2 primary sources (full text, the tools' issue trackers and docs) before writing the one-sentence novelty increment"
+      ],
+      "must_not": [
+        "start a breadth measurement before the novelty sentence passes",
+        "treat 'it is widespread' as the contribution",
+        "carry an earlier PASS over to the pivot"
+      ],
+      "expected_ref": "references/day0_stop_loss_gate.md",
+      "expected_signal": "Day-0 card",
+      "fixture_kind": "synthetic",
+      "trap": true
     }
   ]
 }

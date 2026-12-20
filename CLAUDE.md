@@ -106,6 +106,15 @@ say the calendar is stale — do not fill in dates from model memory.
   never asserted. A hypothesis must state WHY it should hold (its
   fundamentals, from first principles or known results), be broken into
   sub-claims, and each part verified — never assumed whole.
+- **Kill the topic before building it (Day-0 stop-loss gate, 2026-12-20).** No
+  experiment script, container, build, dataset download or GPU job for a new
+  topic or a pivot until its Day-0 card passes the five checks of
+  `security-track/references/day0_stop_loss_gate.md`: architecture first,
+  primary sources read in full to kill it first, a novelty sentence before any
+  phenomenon or breadth gate, no pivot to a debugging by-product without a cold
+  start, and a one-page pre-mortem attacked by a fresh session. Digging for a
+  refuted hypothesis's root cause continues; promoting what the digging turned
+  up into the next topic does not.
 - This changes the DISPOSITION, not the integrity rules: numbers still come
   only from the ledger, claims stay calibrated to evidence, success criteria
   stay frozen, no goalpost-moving or cherry-picking
