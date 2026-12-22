@@ -23,8 +23,9 @@ evidence. This file overrides any stage rule that conflicts with it.
 
 ## 2. Paper types the lab takes on
 
-The lab takes on **measurement, attack and defense** papers (PI, 2026-11-20). No type
-is excluded. What differs is the evidence each type owes, and the lab's means (two
+The lab takes on **measurement, attack and defense** papers (PI, 2026-11-20), and
+**break-and-harden** papers, which pair a systematic break with the hardening that
+answers it (PI, 2026-12-22). No type is excluded. What differs is the evidence each type owes, and the lab's means (two
 shared RTX 4090 hosts, no testbed, no device fleet, one PI) decide whether a given
 topic can pay for it:
 
@@ -33,6 +34,7 @@ topic can pay for it:
 | **Measurement** of a real software or service ecosystem | the population (hundreds to thousands of real artifacts), a reproducible pipeline, findings that hold across it |
 | **Attack / vulnerability discovery** on real, deployed or production-grade systems | confirmed flaws or working attacks on named real systems, responsible disclosure, root-cause taxonomy |
 | **Defense** | a real system or testbed, the cheapest existing control as baseline, every designed component evaluated, adaptive attackers, harm demonstrated without the defense and prevented with it, the operating cost (false positives, overhead) across settings |
+| **Break and harden**: a systematic attack on, or audit of, a class of existing defenses, then an architectural hardening | the break: an attacker that knows the defenses, several defenses or implementations of the class, the shared root cause, and the guarantee each was believed to give; the hardening: an adaptive attacker that knows it, an ablation in which removing any component reopens part of the break, and the operating cost (utility, false positives, overhead). The hardening may compose known mechanisms, conjunctions included; the break and the ablation carry the contribution |
 | **Benchmark / SoK** | a measurement finding that stands by itself; case by case, PI decides |
 
 The paper type is named on the gap card at S1.5; the evidence bar (section 3) takes

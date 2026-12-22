@@ -37,7 +37,9 @@
 6. **Constructive stance + dig, don't settle (the researcher's default).**
    The aim is novelty and *improving* existing methods — prior work is the
    baseline to beat and build on, cited respectfully, never a target to
-   discredit or an exercise in exposing others' faults. A negative / unmet
+   discredit or an exercise in exposing others' faults. Breaking a class of
+   defenses and hardening it in the same paper is the constructive form
+   (`big4_operating_model.md` §2, PI 2026-12-22). A negative / unmet
    experimental result is a lead to INVESTIGATE: find the root cause and
    improve, or rigorously establish whether the approach is genuinely
    unworkable — NEVER settle for "let's just honestly report the negative."

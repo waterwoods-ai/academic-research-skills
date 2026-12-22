@@ -3,7 +3,7 @@ name: find-research-topic
 description: Find a novel, feasible academic research topic by driving Elicit (semantic search + gap extraction) in a real Chrome window and Litmaps (citation-network exploration) through its MCP server, with optional Zotero seeding and saving through their Zotero integrations. It starts from the most-cited papers, perused, and the papers that argue against them, maps the disputed points and the common ground, and slices the topic or method into gaps (new data for an old conclusion, method transfer, new parameters or unit of analysis). Use when the user asks to find/scout/choose a research topic, research gap, or thesis/paper direction with Elicit and/or Litmaps. It is the breadth pass of the literature stage (HOWTO Step 1a); besides the report it writes kept papers to literature.md and candidate gaps to gap_registry.md, so the systematic review (Step 1b) continues from them instead of searching again.
 argument-hint: "<broad research area> [constraints]"
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
   last_updated: "2026-12-22"
   status: active
   data_access_level: raw
@@ -180,7 +180,7 @@ Write `$RUN/debate_map.md`:
 Slice each anchor claim along its evidence basis (step 4.2), then apply the three moves:
 1. **New data or sample, old conclusion.** Re-test an anchor's conclusion, or one side of a disputed point, on data the original did not cover: a new population, newer systems, models, firmware or protocol versions, field deployments instead of lab or simulation, other vendors or regions. Strongest when the sides of a dispute used different samples, so the re-test can settle it.
 2. **Method transfer from area A to area B.** Take a method that is mature in area A (many papers, benchmarks and known failure modes) to a problem in area B where it is absent. Find it by naming the generic method family that solves the analogous problem and asking Elicit for its best-known methods and benchmarks in any domain (the adjacent-community query, run again in step 9), and among step 3.4's bridge neighbours. Name what has to change in B: an assumption that no longer holds, a resource constraint, a different threat model, missing data. That adaptation is the contribution; a transfer with nothing to adapt stays `narrow` (lesson from the 2026-09-18 run).
-   - **Combination rule (Tom, 2026-12-22).** Being made of known parts is not by itself a reason to narrow or drop a slice. Drop a combination only if (a) the same combination is already published and was read in full, or (b) it fails the conjunction test of `security-track/references/gap_deep_dive_protocol.md` A2.5: it yields no security outcome beyond what its parts give alone. A legitimate combination (the PI's example): AttriPhys, a causal-attribution framework with a physical-consequence oracle. A counter-example: SplitPriv's cloak plus client-side filter, which is Kalnis et al. (TKDE 2007), so (a) applies.
+   - **Combination rule (Tom, 2026-12-22).** Being made of known parts is not by itself a reason to narrow or drop a slice. Drop a combination only if (a) the same combination is already published and was read in full, or (b) it fails the conjunction test of `security-track/references/gap_deep_dive_protocol.md` A2.5: it yields no security outcome beyond what its parts give alone. (b) does not apply to the hardening of a break-and-harden slice (`security-track/references/big4_operating_model.md` §2), whose ablation against the break decides. A legitimate combination (the PI's example): AttriPhys, a causal-attribution framework with a physical-consequence oracle. A counter-example: SplitPriv's cloak plus client-side filter, which is Kalnis et al. (TKDE 2007), so (a) applies.
 3. **Same phenomenon, new parameters or unit of analysis.** Keep the phenomenon and change the lens:
    - a parameter range the anchors did not test (attacker budget, threshold, time window, scale);
    - or the unit of analysis (packet → flow → session → device → fleet; single model → agent pipeline; per sample → per user).
@@ -224,7 +224,7 @@ Each slice that survives becomes a draft candidate. It names its move (1, 2 or 3
      - its stated limitations;
      - forward papers that already break or fix it (step 9.2).
 
-     A verified hole that changes a security conclusion, together with a one-sentence attack or defense mechanism, becomes the next slice. A hole that needs only breadth or re-measurement (more models, datasets or settings, or re-running known attacks) does not count: that is measurement, which the lab's novelty rules do not accept as a contribution. The ledger records each audit, with or without a hole. (Lesson from 2026-12-22: two scouts stopped after one replacement round, and one report named an untested slice, a filling paper under adaptive attack, without running it.)
+     A verified hole that changes a security conclusion, together with a one-sentence attack or defense mechanism, becomes the next slice. A hole that needs only breadth or re-measurement (more models, datasets or settings, or re-running known attacks) does not count: re-running one paper's evaluation more widely is breadth, which only supports a contribution (`security-track/references/day0_stop_loss_gate.md` D3). A break of the whole defense class with a shared root cause, paired with a hardening, is a slice of the break-and-harden type (`security-track/references/big4_operating_model.md` §2). The ledger records each audit, with or without a hole. (Lesson from 2026-12-22: two scouts stopped after one replacement round, and one report named an untested slice, a filling paper under adaptive attack, without running it.)
    - **Record it.** The dropped candidate goes to `abandoned.md` with the filling papers and the overlap card, so no later round finds it again; the ledger gets one line per round: dropped candidate → filling papers → replacement slice.
    - **Stop when** at least 3 candidates stand (`open`, or `narrow` with KEEP or SHARPEN), or after 3 replacement rounds, or when no unsliced claim is left. "No unsliced claim is left" holds only after every filling paper has had its hole audit and every slice an audit produced has been run. In the last two cases the report says the area is saturated at this slicing (only at the depth step 10 requires), lists what filled each candidate and any hole-audit slice not yet run, and proposes a shifted or wider area; it does not pad the table with dropped candidates.
 
@@ -274,7 +274,7 @@ Drop any candidate that scores 1 on Novelty or Feasibility.
 
 | Item | Content |
 |------|---------|
-| Skill Version | 1.7.0 |
+| Skill Version | 1.7.1 |
 | Last Updated | 2026-12-22 |
 | Maintainer | Tom |
 | Dependent Skills | security-track (topic scouting overlay), academic-paper lit-review (stage 1b) |

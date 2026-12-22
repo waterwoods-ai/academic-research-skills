@@ -88,7 +88,8 @@ close paper.
    - system, data and hardware;
    - evaluation depth (baselines, adaptive attacker, scale, real or simulated);
    - results;
-   - what the paper itself leaves open (its limitations and future work).
+   - what the paper itself leaves open (its limitations and future work); what
+     it names as open, it has not delivered.
 3. **Decide from the card, not from the hit:**
 
    | Outcome | When | The claim |
@@ -97,6 +98,17 @@ close paper.
    | **SHARPEN** | It does part of it: a weaker attacker, no adaptive evaluation, simulation only, another setting. | Stays. Its wording names the dimensions where we go further, as the card lists them. |
    | **NARROW** | It delivers part of our claim at comparable depth and evidence. | Only that part narrows. |
    | **DROP or REWORK** | It delivers the whole contribution at comparable depth. | Change the approach and keep the problem (iron rule 6). |
+
+   **Comparable depth** means four rows of the card are `same`, each with the
+   passage it rests on: problem and setting; a threat model at least as strong
+   (attacker goal, knowledge, capability); the core mechanism (for a
+   measurement, the same finding on a comparable population); and evaluation
+   depth (real systems or data, an adaptive attacker where our claim needs one).
+   A `partial`, `different` or `absent` in any of the four rules out DROP; the
+   outcome is KEEP, SHARPEN or NARROW by the table. Naming the idea, listing it
+   as future work or a limitation, a title, an abstract, a contribution
+   statement or a citing paper's summary never makes a row `same` (Tom,
+   2026-12-22).
 
 4. **Record it.** The card goes to `verification/overlap-<firstauthor><year>.md`
    (or the run ledger), and the outcome, with the card's path, goes to the

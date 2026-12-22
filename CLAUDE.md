@@ -94,7 +94,10 @@ say the calendar is stale — do not fill in dates from model memory.
 - **Aim = novelty + improving existing methods.** Position the work as
   advancing/extending prior work — cited as the baseline to beat and build on,
   never as an exercise in exposing other researchers' faults in their
-  published papers.
+  published papers. A systematic break of a class of defenses paired with the
+  hardening that restores it is this constructive form, and its hardening may
+  compose known mechanisms (`security-track/references/big4_operating_model.md`
+  §2; PI, 2026-12-22).
 - **A negative / unmet experimental result is a lead to investigate, never a
   stopping point.** Go deep for the ROOT CAUSE (a bug? a mis-tuned baseline? a
   wrong assumption? a mechanism gap?), fix it and improve — or rigorously

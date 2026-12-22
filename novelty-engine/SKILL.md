@@ -3,8 +3,8 @@ name: novelty-engine
 description: "Academic Novelty & Method Engineering Engine — the suite's idea generator. 4-stage pipeline: (I) Research Preparation — topic verification, paper discovery, gap analysis, go/no-go; (II) Idea Generation — three evidence-led routes (assumption-breaking, limitation-driven, observation-driven), then common candidate checks and a shortlist; (III) Formalization & Proof — math/algorithms, falsification experiments, runnable code; (IV) Validation & Publication — ARS peer review, hardening, full paper. 10 roles. Math or algorithm required for every method. Use when the user asks to generate research ideas, propose a novel method, break a field's assumptions, import a method from another discipline, improve on a baseline's limitations, investigate an observed anomaly or deployment obstacle, formalize a method, or design falsification experiments. Triggers: novelty engine, idea generation, generate ideas, novel method, propose a method, dogma, unstated assumption, cross-domain, observation-driven, replication anomaly, formalize this method, falsification experiment."
 argument-hint: "[verify | discover | gaps | assess | dogma | limitations | observations | candidates | formalize | falsify | experiment | stress-test | paper]"
 metadata:
-  version: "1.4.3"
-  last_updated: "2026-11-21"
+  version: "1.4.4"
+  last_updated: "2026-12-22"
   status: active
   data_access_level: raw
   task_type: open-ended
@@ -417,7 +417,7 @@ Let the user adjust, add, or remove dogmas before proceeding.
 4. Save output to `novelty_engine/02_novelty_check/novelty_verification.md`
 
 **Gate**: 
-- ALREADY PUBLISHED claims are dropped — inform user and suggest alternatives
+- ALREADY PUBLISHED claims are dropped once the overlap perusal confirms delivery at comparable depth (the status is provisional until then) — inform user and suggest alternatives
 - PARTIALLY EXPLORED claims proceed with differentiation requirements noted
 - NOVEL and UNCERTAIN claims proceed
 - If ALL claims are ALREADY PUBLISHED, return to Phase 1 with expanded literature
@@ -793,7 +793,7 @@ This is the highest-value `/goal` in the pipeline — experiment code almost nev
 | 0d | topic_verifier | All Phase 0a-0c evidence | GO / PIVOT / STOP verdict | **HARD GATE** |
 | | **STAGE II: IDEA GENERATION** | | | |
 | 1 | dogma_extractor | Corpus + gap hints + selected RQ | Supported assumptions (possibly zero) + separate probe queue | User validates supported premises |
-| 2 | novelty_verifier | Dogma scan | Novelty verification report | Drop ALREADY PUBLISHED |
+| 2 | novelty_verifier | Dogma scan | Novelty verification report | Drop ALREADY PUBLISHED after the overlap perusal confirms it |
 | 3A | cross_domain_synthesizer | Verified breaking points | Up to three supported methods, or an evidence gap | Synthesizer quality checklist |
 | 3B | limitation_resolver | Confirmed limitation list of the strongest baseline | Up to three supported mechanisms, or a probe plan | Mechanism, not a patch list |
 | 3C | observation_analyst | Located observations + selected RQ | Observation ledger + methods or probe plan | Provenance, rival explanations, discriminating test |
@@ -908,8 +908,8 @@ Does it need human judgment at a checkpoint?
 
 | Item | Content |
 |------|---------|
-| Skill Version | 1.4.3 |
-| Last Updated | 2026-11-21 |
+| Skill Version | 1.4.4 |
+| Last Updated | 2026-12-22 |
 | Maintainer | Tom |
 | Dependent Skills | security-track (research loop), deep-research, academic-paper-reviewer |
 | Role | Idea generator: three evidence-led routes, candidate checks, formalization, falsification design |

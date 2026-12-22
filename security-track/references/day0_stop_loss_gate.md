@@ -79,23 +79,37 @@ of `paper_dissection_protocol.md`). Abstracts, a citing paper's summary, a
 search tool's verdict and model memory do not count (iron rule 7; principle 2
 of `gates_and_registers.md`).
 
-- **KILL** when a source read in full delivers the core mechanism, or the
-  behaviour is a known public defect (an issue, an advisory, a changelog entry)
-  or documented product semantics.
+- **KILL** when a source read in full delivers the core at comparable depth:
+  the same problem, a threat model at least as strong, the same core mechanism
+  and an evaluation as deep (an overlap-card DROP, with the passage cited for
+  each); or when the behaviour is a known public defect (an issue, an advisory,
+  a changelog entry) or documented product semantics. A source that touches,
+  names or partly treats the idea narrows or sharpens the topic; it does not
+  kill it.
 
 ### D3 Novelty sentence before any phenomenon or breadth gate
 
 Write one sentence: what the closest work read in D2 does not deliver and this
-topic does, as an increment in mechanism or method. Check the sentence against
-those full texts, line by line.
+topic does, as an increment in mechanism or method. A measurement paper chosen
+as such (`big4_operating_model.md` §2) writes it as a finding about a real
+population that changes a security conclusion and that no prior study
+delivers. Check the sentence against those full texts, line by line.
 
 - These are not increments: "the phenomenon is widespread", "N of M products
-  fail", "the effect is large", "nobody measured the current versions". A
-  measurement, a replication or a benchmark only supports a novel contribution;
-  it is never the contribution.
+  fail", "the effect is large", "nobody measured the current versions". In a
+  mechanism or method topic, a measurement, a replication or a benchmark only
+  supports the contribution; it is never the contribution. Falling back to one
+  after the idea failed does not make it a measurement paper.
 - A combination of known mechanisms counts only when the combination changes a
   security outcome that no part gives alone (the conjunction test of
   `gap_deep_dive_protocol.md` A2.5).
+- Exception, break-and-harden papers (`big4_operating_model.md` §2; PI,
+  2026-12-22): the hardening may compose known mechanisms, conjunctions
+  included. The sentence names the guarantee the break overturns across the
+  defense class, with its root cause, and the hardening that restores it; the
+  ablation must show that removing any component reopens part of the break. D1
+  and D2 still apply: a break that only re-shows a documented limit, or a
+  hardening that is the accepted architectural answer to it, is killed there.
 - Phenomenon gates (does it reproduce), breadth gates (how many products, rules,
   datasets) and effect sizes are supporting validation. A pre-registration that
   holds only phenomenon or breadth gates is incomplete: it needs this sentence
@@ -140,9 +154,12 @@ architectural argument. Use a different model family when one is available.
 Its verdict and the anchors it raised go on the card.
 
 - **KILL** when the reviewer produces a retrieved source that delivers the
-  core, an architectural argument D1 missed, or shows that the D3 sentence is
-  documented semantics or a combination of known mechanisms, and the producer's
-  perusal of that source confirms it (iron rule 7).
+  core at comparable depth (D2), an architectural argument D1 missed, or shows
+  that the D3 sentence is documented semantics or a combination of known
+  mechanisms that is already published or fails the conjunction test where D3
+  applies it, and
+  the producer's perusal of that source confirms it (iron rule 7). Objections
+  without such evidence go on the card as risks; they do not kill.
 
 ## Verdict
 

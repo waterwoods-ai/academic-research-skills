@@ -66,7 +66,9 @@ answerable before any build:
 2. **Conjunction check.** If the gap is "nobody does A and B and C together", remove each
    condition in turn. If the gap only exists with all conditions present, it will be
    narrowed by the first paper that does two of them. Keep it only if the conjunction
-   itself has a stated security consequence.
+   itself has a stated security consequence. The hardening of a break-and-harden paper
+   (`big4_operating_model.md` §2) is exempt: there the conjunction is the design, and
+   the ablation against the break shows that each part is needed (PI, 2026-12-22).
 3. **Closing experiment.** Write the one experiment whose result closes the gap: data,
    unit of analysis, threat model, metric, baselines from the last three years of Big-4
    work, required n, and the cost (GPU-hours, hardware, weeks). Then run the 14

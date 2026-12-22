@@ -27,7 +27,7 @@ Check the **mechanism itself**, not the idea it grew from. A dogma nobody has ch
 - For a limitation-driven candidate, also search the work that cites the baseline: anyone fixing the same limitation almost certainly cites it.
 - For an observation-driven candidate, search the observed phenomenon, its alternative explanations, measurement procedures and the proposed mechanism separately. An unexplained observation is not proof that the proposed explanation or method is new.
 - Run an ancestor query without a year filter or current buzzwords, and an adjacent-method-family query without an application-domain restriction. Record queries, sources, date and reading scope.
-- Report the **nearest prior work** for every candidate and state the delta in mechanism, assumptions, cost and security consequence. If a matching work resolves the claimed delta, mark ALREADY PUBLISHED. If retrieval is inadequate or no meaningful comparison can be established, mark UNCERTAIN rather than inventing a match or certifying novelty.
+- Report the **nearest prior work** for every candidate and state the delta in mechanism, assumptions, cost and security consequence. Mark ALREADY PUBLISHED only when a matching work, read in full, delivers the claimed delta at comparable depth (the overlap card's bar in security-track `paper_dissection_protocol.md`); a work that touches or names it, or treats it under a weaker threat model or a shallower evaluation, leaves the claim PARTIALLY EXPLORED. If retrieval is inadequate or no meaningful comparison can be established, mark UNCERTAIN rather than inventing a match or certifying novelty.
 - Separate borrowed components from claimed new contributions. Known ingredients can support a new, evidenced combination; a new name, domain label or dataset alone does not establish the delta. Use `../references/evidence_driven_ideation.md` for evidence status and selection boundaries.
 
 ## Verification Process
@@ -65,7 +65,7 @@ For every novelty claim, assign one of:
 |--------|---------|--------|
 | **NOVEL** | No published work found matching this specific combination | Proceed — flag for ARS lit-review confirmation |
 | **PARTIALLY EXPLORED** | Related work exists but the specific formulation is new | Peruse the related work (overlap perusal, security-track `paper_dissection_protocol.md`); then proceed, citing it and stating the difference the overlap card shows |
-| **ALREADY PUBLISHED** | The paper(s) found appear to have done this | Provisional until the overlap perusal: a paper that only mentions the idea, or treats it shallowly, does not make it published. STOP and reframe only if the overlap card shows comparable delivery |
+| **ALREADY PUBLISHED** | The paper(s) found appear to have done this | Provisional until the overlap perusal: a paper that only mentions the idea, or treats it shallowly, does not make it published. STOP only if the overlap card shows delivery at comparable depth; then keep the problem and change the mechanism, which makes a new candidate (iron rule 6) |
 | **UNCERTAIN** | Cannot confirm or deny with available search | Phase 2 may explore provisionally with the flag; Phase 3.5 keeps it pending outside the eligible shortlist until retrieval resolves it |
 
 ### Step 4: Prior Art Report
