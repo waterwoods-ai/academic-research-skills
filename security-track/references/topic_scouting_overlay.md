@@ -108,7 +108,8 @@
   whether timestamps survive (a shuffled release cannot support a
   chronological claim).
 - **Hot-paper saturation.** If every candidate derived from a recent,
-  heavily-followed paper is still `saturated` after the overlap perusal, stop iterating on "improve
+  heavily-followed paper is still `saturated` after the overlap perusal and the filling papers'
+  hole audit (`find-research-topic` step 9.4), stop iterating on "improve
   this paper" and generate problem-first instead, then filter the survivors.
 - **Wording.** Write "no direct match found in N queries across <tools>
   (<date>)". Never "nobody has done this": preprints and work under review

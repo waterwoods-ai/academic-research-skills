@@ -3,8 +3,8 @@ name: find-research-topic
 description: Find a novel, feasible academic research topic by driving Elicit (semantic search + gap extraction) in a real Chrome window and Litmaps (citation-network exploration) through its MCP server, with optional Zotero seeding and saving through their Zotero integrations. It starts from the most-cited papers, perused, and the papers that argue against them, maps the disputed points and the common ground, and slices the topic or method into gaps (new data for an old conclusion, method transfer, new parameters or unit of analysis). Use when the user asks to find/scout/choose a research topic, research gap, or thesis/paper direction with Elicit and/or Litmaps. It is the breadth pass of the literature stage (HOWTO Step 1a); besides the report it writes kept papers to literature.md and candidate gaps to gap_registry.md, so the systematic review (Step 1b) continues from them instead of searching again.
 argument-hint: "<broad research area> [constraints]"
 metadata:
-  version: "1.6.0"
-  last_updated: "2026-12-11"
+  version: "1.7.0"
+  last_updated: "2026-12-22"
   status: active
   data_access_level: raw
   task_type: open-ended
@@ -144,7 +144,8 @@ Use the Litmaps MCP tools; parameters and known quirks are in [references/litmap
 
 ### 4. Review and peruse the anchors
 1. **Peruse each anchor in full** with `security-track/references/paper_dissection_protocol.md` §1–4: problem, threat model, method, evidence and limitations, each with page or section. Write one file per anchor: `$RUN/anchors/<firstauthor><year>.md`.
-   - Full text comes from Elicit (**Has PDF**), Zotero or the publisher page. An anchor read from its abstract only is marked `abstract only` and supports no claim below.
+   - Full text comes from the PDF (arXiv, the publisher page, Zotero, or Elicit's **Has PDF** link), converted locally with `pdftotext -layout` into `$RUN/fulltext/<id>.txt`; passages are cited by section or by line of that file. A summarizing fetcher (a web-fetch tool, an Elicit column, a model's summary) is not a reading. An anchor read from its abstract only is marked `abstract only` and supports no claim below.
+   - **Decisive reading is local full text:** the anchors, the contested sections of counter-papers (step 5.3) and every overlap perusal (step 9.1). When subagents do the reading, the coordinator re-checks every decisive quote (one that a verdict, a dispute or a debate-map status rests on) against a fresh download before the verdict is recorded. (Lesson from the 2026-12-22 hole audit: two figures arrived wrong through summaries, an AUROC credited to a paper that does not report it and a usefulness of 0.44 where the paper says 68–70%.)
 2. **Write the anchor's central claims as testable statements**, with ids (`A1.c1`, `A1.c2`, …). For each claim, record the **evidence basis** it rests on:
    - data or sample (population, dataset, systems, versions, lab or field);
    - parameters (budgets, thresholds, time windows, scale);
@@ -160,7 +161,7 @@ Use the Litmaps MCP tools; parameters and known quirks are in [references/litmap
    - **Elicit, per claim:** queries such as "evidence against <claim>", "<method> fails / does not generalize / re-evaluated". Add a classification column `Stance toward "<claim>" (supports / contradicts / qualifies / unrelated)`; it works well for this (`references/elicit.md`).
    - **Bridge neighbours** from step 3.4 that test the same claim from another community.
 2. **Keep** the papers labelled `contradicts` or `qualifies` that you saw in a tool with title, year and DOI (hard rule 4).
-3. **Peruse the contested part of each kept paper** (its claim, setup and results, with page or section) before recording a dispute. A title or abstract that sounds opposed is not a dispute yet (iron rule 7 applies in both directions). Up to about 3 counter-papers per anchor claim; a counter-paper read from its abstract only is listed as `unperused` and is not used in step 6.
+3. **Peruse the contested part of each kept paper** (its claim, setup and results, with page, section or line, read from local full text as in step 4.1) before recording a dispute. A title or abstract that sounds opposed is not a dispute yet (iron rule 7 applies in both directions). Up to about 3 counter-papers per anchor claim; a counter-paper read from its abstract only is listed as `unperused` and is not used in step 6.
 
 ### 6. Debate map: disputed points and common ground
 Write `$RUN/debate_map.md`:
@@ -179,6 +180,7 @@ Write `$RUN/debate_map.md`:
 Slice each anchor claim along its evidence basis (step 4.2), then apply the three moves:
 1. **New data or sample, old conclusion.** Re-test an anchor's conclusion, or one side of a disputed point, on data the original did not cover: a new population, newer systems, models, firmware or protocol versions, field deployments instead of lab or simulation, other vendors or regions. Strongest when the sides of a dispute used different samples, so the re-test can settle it.
 2. **Method transfer from area A to area B.** Take a method that is mature in area A (many papers, benchmarks and known failure modes) to a problem in area B where it is absent. Find it by naming the generic method family that solves the analogous problem and asking Elicit for its best-known methods and benchmarks in any domain (the adjacent-community query, run again in step 9), and among step 3.4's bridge neighbours. Name what has to change in B: an assumption that no longer holds, a resource constraint, a different threat model, missing data. That adaptation is the contribution; a transfer with nothing to adapt stays `narrow` (lesson from the 2026-09-18 run).
+   - **Combination rule (Tom, 2026-12-22).** Being made of known parts is not by itself a reason to narrow or drop a slice. Drop a combination only if (a) the same combination is already published and was read in full, or (b) it fails the conjunction test of `security-track/references/gap_deep_dive_protocol.md` A2.5: it yields no security outcome beyond what its parts give alone. A legitimate combination (the PI's example): AttriPhys, a causal-attribution framework with a physical-consequence oracle. A counter-example: SplitPriv's cloak plus client-side filter, which is Kalnis et al. (TKDE 2007), so (a) applies.
 3. **Same phenomenon, new parameters or unit of analysis.** Keep the phenomenon and change the lens:
    - a parameter range the anchors did not test (attacker budget, threshold, time window, scale);
    - or the unit of analysis (packet → flow → session → device → fleet; single model → agent pipeline; per sample → per user).
@@ -194,27 +196,44 @@ Each slice that survives becomes a draft candidate. It names its move (1, 2 or 3
   - (c) an emerging cluster (step 3.6's recent, fast-cited papers) that has not yet been applied to the user's population or method;
   - (d) a stale foundation;
   - (e) a `disputed` or `qualified` row of the debate map (step 6) that the candidate can settle or bound.
+
+  A paper that names the slice as its future work or as a limitation counts toward (a), and is evidence that this paper did NOT deliver the slice. It never fills the candidate (step 9.1).
 - **Usage evidence (required, separate from the signals):** the candidate names the deployed system, component or configuration it studies, and at least one source shows that usage in practice or in a documented incident: documentation of a shipped product feature, a standard, a deployment study, a CVE or advisory, or an incident report (the bar of `verify-research-topic` Q2). The project's own testbed or design is not evidence; vendor demos and market forecasts alone are weak. Find it with keyword web searches of vendor documentation, standards and advisories, and log each query in the ledger. A candidate without it stays in the ledger as `usage-unverified` and is not recommended.
 - **Output:** draft 3–7 candidates. Phrase each as a research question and tag it with its move, its signals, its usage evidence and its evidence papers.
 
 ### 9. Novelty check (every candidate)
 1. **Elicit.** Run the candidate as a Find Papers query with `+year:>{current_year-3}`. If papers seem to answer it directly, the candidate is only **saturated-pending**: peruse the closest 1–3 of them (the overlap perusal (`security-track/references/paper_dissection_protocol.md` § Overlap perusal)) and let the overlap card decide. A paper that mentions the idea, or treats it without the depth the candidate rests on, keeps the candidate (KEEP or SHARPEN); only comparable delivery narrows or drops it.
+   - **A NARROW or DROP rests on full text.** It cites the filling paper's passage (section, or line of the local text file), read from the full text (step 4.1). An overlap read only at title, abstract or contribution-statement depth leaves the candidate `saturated-pending`; it never narrows or drops it. (Lesson from the 2026-12-22 hole audit: of seven drops reopened and read in full, three verdicts changed and all seven had a wrong or insufficient basis; they rested on abstracts or contribution statements.)
+   - **Named future work is an opening, never delivery.** A paper that names the candidate as future work or as a limitation counts toward signal (a) (step 8) and shows that this paper did not deliver it. That passage is never the one a NARROW or DROP cites.
+   - **Known parts are not a verdict.** A candidate made of known mechanisms is narrowed or dropped only under the combination rule of step 7 move 2.
    - **Also run an adjacent-community query.** Name the generic ML or security *method family* the candidate belongs to (e.g. "test-time adaptation", "backdoor detection", "federated learning robustness") and ask Elicit for its best-known methods and benchmarks, regardless of application domain.
      - A candidate whose only difference is "same method, new domain" or "same method, on hardware", with nothing to adapt, is at most `narrow`. A move-2 transfer (step 7) is judged on the adaptation it names: what has to change in area B, and whether anyone has already made that change.
      - (Lesson from the 2026-09-18 run: domain-phrased queries missed NOTE, RoTTA, SAR, TTAB, ROID, TinyTTA and FORGE.)
+   - **Also run an ancestor query, with no year filter.** Name the generic problem class the candidate belongs to, without the current buzzwords (e.g. "query privacy against colluding servers", "covert channel capacity", "audit games", "attenuated delegation credentials"). Read at least one classic it returns in full (step 4.1) before the candidate is kept (`open`, KEEP or SHARPEN), and name it in the ledger; if the query returns no classic, the ledger says so, with the query. This is the classic that Day-0 D2 asks for (`security-track/references/day0_stop_loss_gate.md`), so the Day-0 card reuses the reading.
+     - (Lesson from 2026-12-22: candidates that survived the scout died at Day-0 on classics the scout never queried: Kalnis et al. TKDE 2007 and Wong et al. VLDB 2007, Chor et al.'s PIR bound, Danezis 2003, the "core tension" of Greenblatt et al. 2023, the PSD2 RTS and AP2.)
    - "Not found in this scan" is never evidence that nobody has done it. Write verdicts as "no direct match found in N queries", not "open".
 2. **Litmaps.** To catch recent work Elicit might miss, take the candidate's 3–5 closest papers as seeds and run `find_related_articles(strategy="citation_connected", start_date=<1 January of last year>)`. Litmaps' keyword search (`search_articles`) is noisy (an irrelevant forum post ranked first on 2026-10-13); use it only as a last resort and discard rows without a DOI or venue.
-3. **Ledger.** Record the verdict (`open` / `narrow` / `saturated`) with the papers that justify it, and for `narrow` or `saturated` the overlap card's path and outcome (KEEP / SHARPEN / NARROW / DROP).
+   - **Forward citations, never from one index.** For every filling paper and every closest paper, list the papers that cite it in at least two of: arXiv search, OpenAlex, the Semantic Scholar API. Litmaps and Semantic Scholar lag for preprints younger than about 3 months (SNOOP, arXiv:2611.27046, showed 0 citations a month after release). A rate-limited or failed query is logged as `not searched`, never as `none found`. (Lesson from 2026-12-22: the hole audit missed ROPE, arXiv:2608.27496, which later killed a reopened candidate at Day-0.)
+3. **Ledger.** Record the verdict (`open` / `narrow` / `saturated-pending` / `saturated`) with the papers that justify it, each with the `depth` it was read at (`title` / `abstract` / `contributions` / `full text`), and for `narrow` or `saturated` the overlap card's path and outcome (KEEP / SHARPEN / NARROW / DROP), with the passage a NARROW or DROP rests on.
 4. **Replace every dropped candidate (the loop).** A candidate that prior work already delivers (overlap card DROP) is not the end of the search: go back to step 7 and take the next slice, then run steps 8 and 9 on it.
-   - **Where the next slice comes from, in this order:** (i) the same anchor claim sliced along another axis of its evidence basis or with another of the three moves; (ii) the filling paper itself, which is now the newest anchor on that point: its perused limitations and the claims it leaves untested are sliced like any anchor claim; (iii) the next anchor claim or debate-map row not yet sliced.
+   - **Where the next slice comes from, in this order:** (i) the same anchor claim sliced along another axis of its evidence basis or with another of the three moves; (ii) the filling paper itself, which is now the newest anchor on that point: its perused limitations and the claims it leaves untested are sliced like any anchor claim; (iii) the next anchor claim or debate-map row not yet sliced. Source (ii) is mandatory: every filling paper becomes the newest anchor on its point and gets the hole audit below.
+   - **Hole audit of every filling paper.** From its full text (step 4.1), check:
+     - its threat model: does the attacker know the defense?
+     - its evaluation attacker: static or adaptive?
+     - the assumptions its mechanism needs;
+     - its stated limitations;
+     - forward papers that already break or fix it (step 9.2).
+
+     A verified hole that changes a security conclusion, together with a one-sentence attack or defense mechanism, becomes the next slice. A hole that needs only breadth or re-measurement (more models, datasets or settings, or re-running known attacks) does not count: that is measurement, which the lab's novelty rules do not accept as a contribution. The ledger records each audit, with or without a hole. (Lesson from 2026-12-22: two scouts stopped after one replacement round, and one report named an untested slice, a filling paper under adaptive attack, without running it.)
    - **Record it.** The dropped candidate goes to `abandoned.md` with the filling papers and the overlap card, so no later round finds it again; the ledger gets one line per round: dropped candidate → filling papers → replacement slice.
-   - **Stop when** at least 3 candidates stand (`open`, or `narrow` with KEEP or SHARPEN), or after 3 replacement rounds, or when no unsliced claim is left. In the last two cases the report says the area is saturated at this slicing, lists what filled each candidate, and proposes a shifted or wider area; it does not pad the table with dropped candidates.
+   - **Stop when** at least 3 candidates stand (`open`, or `narrow` with KEEP or SHARPEN), or after 3 replacement rounds, or when no unsliced claim is left. "No unsliced claim is left" holds only after every filling paper has had its hole audit and every slice an audit produced has been run. In the last two cases the report says the area is saturated at this slicing (only at the depth step 10 requires), lists what filled each candidate and any hole-audit slice not yet run, and proposes a shifted or wider area; it does not pad the table with dropped candidates.
 
 ### 10. Score and report
 Score the surviving candidates with the rubric below. Write `$RUN/report.md` containing:
 - the scope and the framing questions;
 - the anchors and the field's current position (from `review.md`), and the debate map's disputed points and common ground (from `debate_map.md`);
 - a ranked table with columns: topic | move | score | signals | verdict;
+- the dropped candidates, in a table with columns: round | slice (move, row) | filling work (passage) | Depth | outcome. `Depth` is the depth the decisive passage was read at (`title` / `abstract` / `contributions` / `full text`). The report may call the area "saturated" only if every DROP in this table is at `full text` depth; otherwise it says which rows still need reading;
 - for each topic:
   - a rationale paragraph;
   - 3–6 evidence papers (title, year, DOI, and which tool they came from);
@@ -255,8 +274,8 @@ Drop any candidate that scores 1 on Novelty or Feasibility.
 
 | Item | Content |
 |------|---------|
-| Skill Version | 1.6.0 |
-| Last Updated | 2026-12-11 |
+| Skill Version | 1.7.0 |
+| Last Updated | 2026-12-22 |
 | Maintainer | Tom |
 | Dependent Skills | security-track (topic scouting overlay), academic-paper lit-review (stage 1b) |
 | Role | Topic scouting with Elicit and Litmaps; literature stage 1a |
