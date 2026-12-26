@@ -59,7 +59,11 @@ map of the hosts, or enforcement on the host.
 
 - **KILL** when the problem is unsolvable in this architecture by a known
   result, or an accepted architectural answer exists, and the topic's claim
-  reduces to "current products or versions still show it".
+  reduces to "current products or versions still show it". The accepted answer
+  must itself be specified and evaluated or deployed (a standard, a shipped
+  product, or a paper that evaluates it at the depth D2 asks); an answer that
+  exists only as a proposal or a position narrows the topic, it does not kill
+  it.
 - **PASS** when no such result is found after D2's reading, or the card states
   in one sentence a new reason the known answer fails or cannot be deployed, or
   a new mechanism. That sentence is a novelty claim and goes through D2 and D3.
@@ -80,12 +84,19 @@ search tool's verdict and model memory do not count (iron rule 7; principle 2
 of `gates_and_registers.md`).
 
 - **KILL** when a source read in full delivers the core at comparable depth:
-  the same problem, a threat model at least as strong, the same core mechanism
-  and an evaluation as deep (an overlap-card DROP, with the passage cited for
-  each); or when the behaviour is a known public defect (an issue, an advisory,
-  a changelog entry) or documented product semantics. A source that touches,
-  names or partly treats the idea narrows or sharpens the topic; it does not
-  kill it.
+  the same problem, a threat model at least as strong, the same core mechanism,
+  an evaluation as deep, and results that hold up on reading (an overlap-card
+  DROP, with the passage cited for each). A flaw found in the reading that
+  reverses the source's conclusion (leakage, results built into the test cases,
+  an attacker that never reaches the mechanism) means it has not delivered; the
+  flaw is recorded as a possible break-and-harden lead
+  (`big4_operating_model.md` §2).
+- **KILL** also when the topic's core claim is a behaviour that is a known
+  public defect (an issue, an advisory, a changelog entry) or documented
+  product semantics. A report of one instance does not kill a claim about a
+  root cause or a mechanism beyond it.
+- A source that touches, names or partly treats the idea narrows or sharpens
+  the topic; it does not kill it.
 
 ### D3 Novelty sentence before any phenomenon or breadth gate
 
@@ -167,11 +178,20 @@ Its verdict and the anchors it raised go on the card.
   topic. Engineering may start where the loop allows it (the A2.5 feasibility
   probe; implementation after Gate 1). S0 and the gap deep-dive build on the
   card instead of starting over.
-- **KILL**: the topic goes to `abandoned.md` with the source or argument that
-  killed it, the check that fired and the time spent, then the cold start of D4.
-  A KILL after two hours is the gate working.
-- Only the PI overrides a KILL, by a decision in `decisions.md` in their own
-  words that names the risk accepted.
+- **KILL**: every KILL, whichever check fired, is checked before it stands. A
+  fresh session given only the card and the killing source or argument
+  confirms that the evidence meets the bar of that check (D1: an evaluated or
+  deployed answer that covers the claim; D2: delivery at comparable depth,
+  results included; D3: the sentence cannot be written, or a source read in
+  full delivers it; D4: no answer to the gap-map question), in a different
+  model family when one is available; the D5 session can be this check. On an
+  active project the PI confirms too. Until then the verdict is KILL-PENDING
+  and no engineering starts. A confirmed KILL goes to `abandoned.md` with the
+  source or argument that killed it, the check that fired, the kill check and
+  the time spent, then the cold start of D4. A KILL after two hours is the gate
+  working; an overturned KILL sends the topic back to the check that fired.
+- Only the PI overrides a confirmed KILL, by a decision in `decisions.md` in
+  their own words that names the risk accepted.
 - A changed core claim is a new topic and needs a new card.
 
 ## Day-0 card (`day0_card.md` at the project root; one section per topic)
@@ -189,5 +209,6 @@ core claim: <one sentence>
 threat model: <attacker goal; capability; what the attacker cannot do; defender position>
 likely kill shot: <the reviewer's first objection>
 D5 adversarial check: <session or model, date, what it was given, verdict, anchors raised, killing source if any>
-verdict: PASS / KILL | time spent: <hours> | PI decision: <decisions.md entry>
+kill check (every KILL): <session or model, date, what it was given, confirmed / overturned, why>
+verdict: PASS / KILL-PENDING / KILL | time spent: <hours> | PI decision: <decisions.md entry>
 ```

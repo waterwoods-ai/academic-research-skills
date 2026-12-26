@@ -41,7 +41,7 @@ Use the research loop's file names; macOS treats `RESEARCH_QUESTION.md` and
 
 | Item | The check must contain |
 |---|---|
-| Day-0 card | A fresh session given only the card and the sources it names tries to kill the topic with a retrieved source or an architectural argument (`day0_stop_loss_gate.md` D5) |
+| Day-0 card | A fresh session given only the card and the sources it names tries to kill the topic with a retrieved source or an architectural argument (`day0_stop_loss_gate.md` D5); a fresh session also confirms or overturns every KILL before it stands (Verdict) |
 | Research plan | Feasibility against the resources and compute budget; a testable success criterion per phase; then PI approval |
 | Literature search | A missing-paper attack with retrieved citations |
 | Novelty of ideas and candidates | An attempt to invalidate it with a retrieved paper; no citation, no objection. The objection changes the claim only after the overlap perusal shows the paper delivers it |
@@ -110,8 +110,9 @@ compute.
   sources read in full to kill the topic first; a novelty sentence before any
   phenomenon or breadth gate; no artifact-chasing pivot; a one-page pre-mortem
   attacked by a fresh session). Until the card says PASS, no experiment script,
-  container, build, dataset download or GPU job. Only the PI overrides a KILL,
-  in `decisions.md`.
+  container, build, dataset download or GPU job. A KILL stands only after a
+  fresh session confirms that its evidence meets the bar (and, on an active
+  project, the PI); only the PI overrides a confirmed KILL, in `decisions.md`.
 - **Gate 1 — novelty, before implementation:** more than 30 directly relevant
   papers checked; the closest 5 identified; the difference from each
   documented; an independent review unable to invalidate the novelty with a

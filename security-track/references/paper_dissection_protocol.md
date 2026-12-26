@@ -99,16 +99,20 @@ close paper.
    | **NARROW** | It delivers part of our claim at comparable depth and evidence. | Only that part narrows. |
    | **DROP or REWORK** | It delivers the whole contribution at comparable depth. | Change the approach and keep the problem (iron rule 6). |
 
-   **Comparable depth** means four rows of the card are `same`, each with the
+   **Comparable depth** means five rows of the card are `same`, each with the
    passage it rests on: problem and setting; a threat model at least as strong
    (attacker goal, knowledge, capability); the core mechanism (for a
-   measurement, the same finding on a comparable population); and evaluation
-   depth (real systems or data, an adaptive attacker where our claim needs one).
-   A `partial`, `different` or `absent` in any of the four rules out DROP; the
-   outcome is KEEP, SHARPEN or NARROW by the table. Naming the idea, listing it
-   as future work or a limitation, a title, an abstract, a contribution
-   statement or a citing paper's summary never makes a row `same` (Tom,
-   2026-12-22).
+   measurement, the same finding on a comparable population); evaluation depth
+   (real systems or data, an adaptive attacker where our claim needs one); and
+   results that hold up on reading. A flaw that reverses the paper's conclusion
+   (leakage, results built into the test cases, an attacker that never reaches
+   the mechanism) makes the results row `absent`, and the flaw is recorded as a
+   possible break-and-harden lead (`big4_operating_model.md` §2). A `partial`,
+   `different` or `absent` in any of the five rules out DROP; the outcome is
+   KEEP, SHARPEN or NARROW by the table. Naming the idea, listing it as future
+   work or a limitation, a title, an abstract, a contribution statement or a
+   citing paper's summary never makes a row `same` (Tom, 2026-12-22; results
+   row 2026-12-26).
 
 4. **Record it.** The card goes to `verification/overlap-<firstauthor><year>.md`
    (or the run ledger), and the outcome, with the card's path, goes to the
